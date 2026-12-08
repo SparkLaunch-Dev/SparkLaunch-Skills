@@ -21,11 +21,14 @@ contract observations do not establish acceptance for this new candidate.
 Detailed operator records are retained privately; public records contain only
 sanitized contract observations and readiness states.
 
-The current portal draft was observed as 0.11.0, not submitted and not published.
-It uses the full MCP endpoint. Supported existing-App migration, a matching draft
-update, fresh authenticated discovery, reviewer account and scenario acceptance,
-a verified demo and policy review remain pending. No deployment, App migration,
-account change, submission or publication is performed by local preparation.
+On December 7, the existing portal draft accepted 0.11.5 metadata with the
+Business & Operations category and its original MCP endpoint. The Review
+information panel opened with eight imported test cases and flagged a missing
+video walkthrough URL. The draft was unsubmitted and unpublished. The portal
+requires the uploaded URL to match the app's configured endpoint. Existing-App
+migration, fresh authenticated discovery, reviewer account and scenario
+acceptance, a verified demo and policy review remain pending. See the
+[draft validation record](../docs/v-cycle/portal-draft-manifest.md).
 
 Use [the release runbook](public-release-runbook.md). Do not promote historical
 results or local validation into live acceptance claims.

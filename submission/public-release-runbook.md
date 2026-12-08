@@ -32,8 +32,10 @@ its original package name. Set the public `candidate.portal_plugin_name` in
 `submission/portal-prerequisites.json`, or pass `--portal-plugin-name` for a
 one-off build. This changes only the ZIP manifest name; native packages retain
 `sparklaunch`. Refresh the ZIP digest and candidate content identity together
-before upload. Preserve the exact accepted MCP configuration: the existing
-portal record rejects adding, removing or replacing MCP server configurations.
+before upload. The existing portal record requires the exact configured MCP URL
+and reuses the app's authentication when the ZIP omits auth overrides. The
+restricted endpoint in the release ZIP requires migration of the existing App
+before that ZIP can be uploaded.
 Successful ZIP upload and skill checks do not establish an authenticated tool
 scan, deployment or submission readiness.
 
@@ -42,9 +44,9 @@ registered SparkLaunch App. `mcp/portal.json` is an inert copy of the canonical
 MCP configuration: it is neither referenced by the native manifest nor stored at
 an automatically discovered MCP path. The portal builder excludes `.app.json`,
 replaces the manifest's App reference with `mcpServers: "./.mcp.json"`, and places
-that configuration at `.mcp.json` in the upload ZIP. Keep the accepted server
-configuration and existing portal identity. Never upload the native release ZIP
-directly to the public portal.
+the public configuration at `.mcp.json` in the upload ZIP. The portal builder
+omits `oauth_resource` and `interface.screenshots` to satisfy upload validation.
+Use the portal ZIP for draft uploads.
 
 Before releasing the Git candidate, verify the registered App is available to
 its intended audience and a fresh install displays **Apps**, **Connected
@@ -182,11 +184,12 @@ Sources checked 2026-09-07: [OpenAI submission](https://developers.openai.com/pl
 
 ## Current operator handoff
 
-The 0.11.5 candidate is prepared for source review only. Current reviewer access,
-synthetic fixture content and native review cases remain pending. Keep account
-bindings, access instructions, retention and maintenance records in the approved
-private reviewer channel; the public policy records only project discovery and
-safety requirements. Complete fresh private preflight before reviewer use.
+The portal has an unsubmitted 0.11.5 metadata draft using the existing MCP
+connection. The separate restricted candidate is prepared locally. Current
+reviewer access, synthetic fixture content and native review cases remain
+pending. Keep account bindings, access instructions, retention and maintenance
+records in the approved private reviewer channel. Complete fresh private
+preflight before reviewer use.
 
 Supply reviewer access only through secure portal fields. Do not emit unfiltered
 accessibility trees or screenshots of credential fields, or retain credentials
