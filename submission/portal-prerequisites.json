@@ -8,8 +8,8 @@
     "expected_tool_count": 121,
     "expected_oauth_scope_count": 33,
     "bundle_path": "dist/sparklaunch-chatgpt-plugin-0.11.5.zip",
-    "bundle_sha256": "11BC7D2E87CD2D45E69524868D1901017FC2C8E8D61FC1E4B110D82DB136EF29",
-    "portal_plugin_name": "app-6a963bde250881918591112eac13b307"
+    "bundle_sha256": "B80323E1F9D8409BED8F7F8EDD7AC7321A469B46DB2738916D09DA72B431FFCD",
+    "portal_plugin_name": "sparklaunch-connected"
   },
   "public_production_readiness": {
     "status": "pending",

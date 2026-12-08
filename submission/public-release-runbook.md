@@ -32,10 +32,9 @@ its original package name. Set the public `candidate.portal_plugin_name` in
 `submission/portal-prerequisites.json`, or pass `--portal-plugin-name` for a
 one-off build. This changes only the ZIP manifest name; native packages retain
 `sparklaunch`. Refresh the ZIP digest and candidate content identity together
-before upload. The existing portal record requires the exact configured MCP URL
-and reuses the app's authentication when the ZIP omits auth overrides. The
-restricted endpoint in the release ZIP requires migration of the existing App
-before that ZIP can be uploaded.
+before upload. The replacement portal record `sparklaunch-connected` is already
+configured for `/api/mcp/chatgpt/`. Upload updates with that exact URL and let the
+portal retain the saved OAuth settings.
 Successful ZIP upload and skill checks do not establish an authenticated tool
 scan, deployment or submission readiness.
 
@@ -50,9 +49,9 @@ Use the portal ZIP for draft uploads.
 
 Before releasing the Git candidate, verify the registered App is available to
 its intended audience and a fresh install displays **Apps**, **Connected
-accounts**, and **Connect another account**. Complete a read-only account test
-through that connection. The 2026-10-12 App remains Draft/Not published and is
-unavailable in personal ChatGPT, so Git release and native acceptance are pending.
+accounts**, and **Connect another account**. Connect two accounts and route one
+read-only profile request through each. Confirm that the returned profiles are
+distinct. The replacement draft is currently absent from the Codex app catalog.
 See [the requirement/evidence record](../docs/v-cycle/connected-accounts.md).
 
 ## Production and native acceptance
@@ -184,20 +183,16 @@ Sources checked 2026-09-07: [OpenAI submission](https://developers.openai.com/pl
 
 ## Current operator handoff
 
-The portal has an unsubmitted 0.11.5 metadata draft using the existing MCP
-connection. The separate restricted candidate is prepared locally. Current
-reviewer access, synthetic fixture content and native review cases remain
-pending. Keep account bindings, access instructions, retention and maintenance
-records in the approved private reviewer channel. Complete fresh private
-preflight before reviewer use.
+The replacement 0.11.5 draft uses the restricted endpoint. Its authenticated
+portal scan found 121 tools with no findings on December 8, 2026. The draft is
+unsubmitted. Direct authenticated verification, reviewer access and fixture
+checks, and native review cases remain pending. Keep reviewer access and
+fixture records in the approved private reviewer channel.
 
 Supply reviewer access only through secure portal fields. Do not emit unfiltered
 accessibility trees or screenshots of credential fields, or retain credentials
 and authorization artifacts in source or public evidence.
 
-Migrate the existing App through the supported process to the restricted
-`https://sparklaun.ch/api/mcp/chatgpt/` endpoint, preserving its identity. Then
-verify the matching draft, current authenticated discovery, domain and identity
-requirements, native account lifecycle and all reviewer cases. A verified demo
-and policy review remain separate release gates. Historical observations cannot
-establish those outcomes for this candidate.
+Complete the review information, verified demo, policy review and reviewer cases
+for the replacement draft. After the App becomes available to the intended
+audience, verify the native Codex account lifecycle against the saved registration.

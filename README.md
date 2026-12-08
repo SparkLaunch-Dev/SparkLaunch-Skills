@@ -35,10 +35,9 @@ https://sparklaun.ch/api/mcp/
 The OpenAI Git package binds the registered SparkLaunch App; its configured
 endpoint determines the available tools. The public ChatGPT submission declares
 `https://sparklaun.ch/api/mcp/chatgpt/`, a restricted profile of the same service.
-Its existing App must be migrated through the supported process before that
-profile can be verified in the host. Recheck the App-bound Codex package against
-that catalog after migration; a full-host skill description cannot establish
-tool availability. Uploading skills alone does not change the App's endpoint.
+The replacement registration uses that endpoint in the Developer Portal.
+Its authenticated portal scan discovered 121 tools. Verify the App-bound Codex
+package against that catalog once Codex can resolve the registration.
 See the [public release runbook](submission/public-release-runbook.md).
 
 The packages contain no credentials. Use your host's sign-in flow; do not paste
@@ -86,11 +85,10 @@ action and preparation-kind selectors; REST and persistence are unchanged.
 Deployment, hosted package consumption, native-host acceptance, marketplace
 publication, and real-user outcomes remain unverified for this candidate. The
 retained service 1.4.0 / 61-tool production observations are historical evidence.
-The Git package now binds SparkLaunch's registered App for host-managed connected
-accounts. Its existing App is still an unpublished draft, so this candidate must
-not be released until App availability and a fresh native account connection are
-verified. The portal upload uses the same service's MCP configuration without App
-references. See [connected-account verification](docs/v-cycle/connected-accounts.md).
+The Git package binds the replacement SparkLaunch App for host-managed connected
+accounts. The App is still an unpublished draft. Release requires App availability
+and a fresh two-account Codex test. See
+[connected-account verification](docs/v-cycle/connected-accounts.md).
 See [release state](release-state.json), [local verification](submission/local-release-verification.md),
 and [earlier candidate notes](docs/release-history.md) for the details.
 

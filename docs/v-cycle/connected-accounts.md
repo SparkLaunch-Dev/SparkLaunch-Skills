@@ -170,3 +170,31 @@ artifacts:
 `dist/connection-evidence/private-test-write-scope-diagnostic.png`,
 `dist/connection-evidence/private-test-project-write-verified.png`, and
 `dist/connection-evidence/tool-loading-diagnostic.md`.
+
+## Replacement registration on December 8, 2026
+
+The owner requested the regular Codex package use the replacement registration
+`asdk_app_6b17abfe7e1081919f030c710620c61c`. The `sparklaunch-connected` portal draft
+uses `/api/mcp/chatgpt/` and showed an authenticated scan of 121 tools with no
+findings. The earlier draft used the full endpoint. The replacement is still
+unsubmitted. A fresh Codex catalog lookup reported the replacement App ID
+missing and resolved the private test App.
+
+| Requirement | Parent | Verification |
+| --- | --- | --- |
+| PROD-ACCT-004. The regular SparkLaunch plugin shall route two connected accounts through the replacement registered App. | PRD-ACCT-001 | T-ACCEPT-002. Install the regular package, confirm **Connect another account**, and route one read-only profile request through each connection. The returned profiles must be distinct. Blocked until Codex can resolve the replacement. |
+| ARCH-ACCT-002. The native package and its validator shall bind the replacement App ID. | PROD-ACCT-004 | T-CONTRACT-003. Check the generated App manifest, package validation and deterministic ZIPs. |
+| SYS-ACCT-003. Uploads to the replacement draft shall reuse its configured restricted URL and OAuth. | ARCH-ACCT-002 | T-CONTRACT-004. Check the portal package name, restricted URL, retained connection behavior, and current bundle and source digests. |
+
+Product behavior, package/portal compatibility, authentication boundaries and
+verification apply. UI implementation, new credentials, performance, data
+migration, and deployment are outside this binding change. The portal scan and
+the private two-account result are separate from native acceptance for this App.
+
+T-CONTRACT-003 and T-CONTRACT-004 passed on Windows. The native archive contains
+the replacement App ID and all 12 skills. The portal update archive has the
+replacement package name and the exact restricted URL. It omits OAuth overrides
+so the portal can reuse the saved settings. All five
+generated packages and the pending-mode evidence validators passed. `python -m
+pytest -q` reported 430 passed and eight skipped in the isolated checkout. Both
+checks that need the sibling backend passed when run against that source.
