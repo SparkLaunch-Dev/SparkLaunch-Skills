@@ -10,7 +10,7 @@ draft was 0.11.0 before this retry.
 | PROD-DRAFT-001 | PRD-DRAFT-001 | The portal draft shall use the Business & Operations category and the restricted ChatGPT MCP endpoint. | T-CONTRACT-DRAFT: inspect the final ZIP, then read back the category, saved MCP URL and Review information after upload. |
 | ARCH-DRAFT-001 | PROD-DRAFT-001 | The portal ZIP builder shall apply the manifest change at the public packaging boundary. | T-PORTAL-PARITY: compare the portal ZIP with the native manifest and verify native source bytes. |
 | SYS-DRAFT-001 | ARCH-DRAFT-001 | The portal ZIP shall omit `interface.screenshots`. | T-PORTAL-LAYOUT: freshly built ZIP passes and the rejected manifest field produces a layout error. |
-| SYS-DRAFT-002 | ARCH-DRAFT-001 | The portal ZIP shall reuse the app's configured OAuth without an archive override. | T-PORTAL-AUTH: inspect the generated server block for the absence of both the legacy `oauth_resource` field and the `auth` override, then check the bound connection in the portal. |
+| SYS-DRAFT-002 | ARCH-DRAFT-001 | The portal ZIP shall reuse the app's configured OAuth without an archive override. | T-PORTAL-AUTH: the ACCT-CONTRACT-002 test checks that the packaged server block contains only `type` and `url`. Confirm the bound connection in the portal. |
 | IMPL-DRAFT-001 | SYS-DRAFT-001 | The candidate records shall identify the corrected ZIP and source fingerprint. | T-PORTAL-IDENTITY: run both pending-mode validators and save the checked SHA-256. |
 
 The version remains 0.11.5 because the portal rejected that version before it
@@ -40,6 +40,10 @@ authentication settings.
 | T-ACCEPT-DRAFT | PASS. The portal saved metadata draft 0.11.5 under the existing SparkLaunch plugin. Review status was Not submitted and publication was Not published. |
 | T-PORTAL-AUTH | PASS for reuse. The portal still lists the original MCP connection as Authorized and Domain verified. Authenticated discovery on the restricted route is unverified. |
 | T-CONTRACT-DRAFT | PARTIAL. Business & Operations saved and the previous category warning cleared. Review information loaded with five positive and three negative ZIP-managed cases. Supporting content requires a demo recording URL. The portal was still checking skills. The restricted endpoint ZIP passed the package checks, but the portal rejected its upload because the URL must match the existing app. |
+
+The connection regression suite (`python -m pytest -q tests/test_openai_connection.py`)
+passed all eight tests on Windows after aligning the ZIP assertion with
+SYS-DRAFT-002.
 
 The uploaded metadata draft differs from the restricted candidate only in the
 server URL. It uses the existing connection while preserving the candidate
