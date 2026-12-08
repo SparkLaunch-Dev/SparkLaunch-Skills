@@ -2568,8 +2568,13 @@ def test_package_cs_portal_name_binding_preserves_native_package(tmp_path):
         from scripts.chatgpt_surface import public_description
         assert portal.pop("extensions") == {"com.openai": submission_metadata()}
         native["interface"]["longDescription"] = public_description(native["interface"]["longDescription"])
+        assert native["interface"].pop("screenshots") == []
+        assert "screenshots" not in portal["interface"]
         assert portal == native
-        assert json.loads(archive.read(".mcp.json"))["mcpServers"]["sparklaunch"]["url"] == "https://sparklaun.ch/api/mcp/chatgpt/"
+        assert json.loads(archive.read(".mcp.json"))["mcpServers"]["sparklaunch"] == {
+            "type": "http",
+            "url": "https://sparklaun.ch/api/mcp/chatgpt/",
+        }
     assert native_path.read_bytes() == original
     assert digest == build_bundle(tmp_path / "again.zip", portal_plugin_name=portal_name)[1]
 
@@ -2688,3 +2693,14 @@ def test_portal_bundle_layout_validation_rejects_nested_plugin_root(tmp_path):
         "exactly one root .codex-plugin/plugin.json" in error for error in errors
     )
     assert any("non-plugin files" in error for error in errors)
+
+
+def test_portal_bundle_layout_validation_rejects_screenshots(tmp_path):
+    bundle = tmp_path / "with-screenshots.zip"
+    with ZipFile(bundle, "w") as archive:
+        archive.writestr(
+            ".codex-plugin/plugin.json",
+            json.dumps({"mcpServers": "./.mcp.json", "interface": {"screenshots": []}}),
+        )
+
+    assert "portal plugin ZIP must omit interface.screenshots" in portal_bundle_layout_errors(bundle)

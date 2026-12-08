@@ -104,7 +104,9 @@ def submission_metadata() -> dict:
 def _public_content(relative: str, content: bytes) -> bytes:
     if relative == ".mcp.json":
         document = json.loads(content)
-        document["mcpServers"]["sparklaunch"]["url"] = CHATGPT_MCP_URL
+        server = document["mcpServers"]["sparklaunch"]
+        server["url"] = CHATGPT_MCP_URL
+        server.pop("oauth_resource", None)
         return (json.dumps(document, indent=2) + "\n").encode("utf-8")
     if relative.endswith(".md") or relative.endswith("agents/openai.yaml"):
         text = content.decode("utf-8")
@@ -236,6 +238,9 @@ def portal_bundle_layout_errors(bundle: Path) -> list[str]:
                 errors.append("portal plugin ZIP must not declare registered App references")
             if manifest.get("mcpServers") != "./.mcp.json":
                 errors.append("portal plugin ZIP must reference ./.mcp.json")
+            interface = manifest.get("interface")
+            if isinstance(interface, dict) and "screenshots" in interface:
+                errors.append("portal plugin ZIP must omit interface.screenshots")
     if names.count(PLUGIN_MANIFEST) != 1:
         errors.append(f"portal plugin ZIP must contain exactly one root {PLUGIN_MANIFEST}")
     if len(names) != len(set(names)):
@@ -304,10 +309,12 @@ def build_bundle(output: Path | None = None, *, portal_plugin_name: str | None =
             if portal_plugin_name is not None:
                 manifest["name"] = portal_plugin_name
             interface = manifest.get("interface")
-            if isinstance(interface, dict) and isinstance(interface.get("longDescription"), str):
-                interface["longDescription"] = public_description(interface["longDescription"])
-                if public_scope_findings(interface["longDescription"]):
-                    raise ValueError("Public listing advertises an excluded capability")
+            if isinstance(interface, dict):
+                interface.pop("screenshots", None)
+                if isinstance(interface.get("longDescription"), str):
+                    interface["longDescription"] = public_description(interface["longDescription"])
+                    if public_scope_findings(interface["longDescription"]):
+                        raise ValueError("Public listing advertises an excluded capability")
             manifest["extensions"] = {"com.openai": metadata}
             content = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
         content = _public_content(relative, content)
