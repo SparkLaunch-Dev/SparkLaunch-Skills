@@ -25,10 +25,14 @@ On December 7, the existing portal draft accepted 0.11.5 metadata with the
 Business & Operations category and its original MCP endpoint. The Review
 information panel opened with eight imported test cases and flagged a missing
 video walkthrough URL. The draft was unsubmitted and unpublished. The portal
-requires the uploaded URL to match the app's configured endpoint. Existing-App
-migration, fresh authenticated discovery, reviewer account and scenario
-acceptance, a verified demo and policy review remain pending. See the
+required uploads to match the original app's configured endpoint. See the
 [draft validation record](../docs/v-cycle/portal-draft-manifest.md).
+
+On December 8, the replacement 0.11.5 draft using `/api/mcp/chatgpt/` completed
+OAuth and a portal scan of 121 tools with no findings. Codex's app catalog still
+reports the replacement App ID missing. Direct authenticated contract checks,
+reviewer scenario acceptance, the demo and policy review remain pending. See
+the [connected-account record](../docs/v-cycle/connected-accounts.md).
 
 Use [the release runbook](public-release-runbook.md). Do not promote historical
 results or local validation into live acceptance claims.

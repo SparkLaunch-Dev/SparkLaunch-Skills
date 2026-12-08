@@ -1,6 +1,6 @@
 """Registered SparkLaunch App identity shared by native package validators."""
 
-REGISTERED_APP_ID = "asdk_app_6a963bde250881918591112eac13b307"
+REGISTERED_APP_ID = "asdk_app_6b17abfe7e1081919f030c710620c61c"
 APPS_CONFIG = {"apps": {"sparklaunch": {"id": REGISTERED_APP_ID}}}
 PORTAL_MCP_PATH = "mcp/portal.json"
 
