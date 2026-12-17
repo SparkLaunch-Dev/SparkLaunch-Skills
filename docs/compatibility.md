@@ -9,6 +9,10 @@ repository root.
 
 ## Host support
 
+For independent remote MCP clients, including the hosted Meta Muse connector, see
+[custom agent setup](custom-mcp.md). Check live issuer discovery for available
+registration methods. A downloadable skill alone does not establish OAuth access.
+
 | Host | Generated package | Protected MCP status | Distribution boundary |
 | --- | --- | --- | --- |
 | ChatGPT and Codex | `plugins/sparklaunch/` | Host-managed OAuth; existing ChatGPT submission and Codex metadata retained | Local candidate; not submitted or approved by this change |
@@ -40,6 +44,6 @@ The same 256 KiB serialized limit, nested extra-field rejection, address-field r
 
 For hosts without supported attachment metadata, `crm.prepare_business_card_import` creates an expiring first-party handoff without importing anything. The founder signs in to SparkLaunch and explicitly chooses **Upload and import**; `crm.get_business_card_import` then reports safe status. The page, not the agent, supplies the single bounded image directly to the CRM ingestion path after current user/project access is rechecked. Service `1.4.0` and both handoff descriptors are live; the direct production probe matched the candidate's 61-name tool set and checked every listed tool's output-schema root and annotation triplet. It did not retain a full-descriptor hash, and native-host plus end-to-end import execution remain unverified.
 
-OAuth portability has the same evidence boundary. Existing DCR is the production-verified registration path. Service `1.4.0` includes feature-gated Client ID Metadata Document support with bounded-fetch, SSRF, redirect, persistence/cache, and DCR-regression controls; the implementation and migration are deployed, but current production metadata does not advertise CIMD, so the gate remains off and no live CIMD flow is claimed.
+OAuth portability has the same evidence boundary. Existing DCR is the production-verified registration path. Service `1.4.0` includes feature-gated Client ID Metadata Document support with bounded-fetch, SSRF, redirect, persistence/cache, and DCR-regression controls; availability is deployment-specific. Check discovery before using a URL client ID.
 
 Return to the [project overview](../README.md) or [contributor guide](../CONTRIBUTING.md).

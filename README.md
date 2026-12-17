@@ -13,6 +13,9 @@ tree generates every host package and native catalog.
 
 ## Get started
 
+Using a custom agent or Meta Muse? See [Connect a custom AI agent](docs/custom-mcp.md)
+for OAuth, registration options and selecting a project.
+
 Choose your host and follow its setup guide. Protected tools use a SparkLaunch
 account and host-managed OAuth. Available actions depend on the selected project,
 your role, granted permissions, and plan or purchased entitlement.
