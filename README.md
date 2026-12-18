@@ -13,6 +13,15 @@ tree generates every host package and native catalog.
 
 ## Get started
 
+**How do I use SparkLaunch in ChatGPT?** [Open SparkLaunch in the Plugin Directory](https://chatgpt.com/plugins/plugin_asdk_app_6b17abfe7e1081919f030c710620c61c),
+install it and connect your SparkLaunch account when prompted. In your chat, type
+`@SparkLaunch`, select SparkLaunch and ask “Help me validate my startup idea.”
+You can also use the tools menu. No repository download is needed for ChatGPT.
+
+**Can I use ChatGPT Free?** Try the listing while signed in. If installation is
+disabled, check the message shown for your plan, region or workspace. See the
+[connection guide](adapters/openai/connection.md) for missing actions or sign-in issues.
+
 Using a custom agent or Meta Muse? See [Connect a custom AI agent](docs/custom-mcp.md)
 for OAuth, registration options and selecting a project.
 
