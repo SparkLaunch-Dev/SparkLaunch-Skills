@@ -27,7 +27,7 @@ PACKAGE_ROOTS = {
     "muse": ROOT / "plugins" / "muse" / "sparklaunch",
 }
 HOST_MARKERS = {
-    "openai": "Start a new ChatGPT conversation",
+    "openai": "@SparkLaunch",
     "claude": "Claude Code session",
     "cursor": "Cursor session",
     "gemini": "/mcp auth sparklaunch",

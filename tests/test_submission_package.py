@@ -295,7 +295,9 @@ def test_packaged_skills_are_current_and_complete():
 def test_every_skill_distinguishes_connector_absence_from_oauth():
     required = (
         "SparkLaunch isn't loaded in this conversation.",
-        "Start a new ChatGPT conversation",
+        "@SparkLaunch",
+        "https://chatgpt.com/plugins/plugin_asdk_app_6b17abfe7e1081919f030c710620c61c",
+        "current chat",
         "OAuth challenge",
         "expired or revoked",
         "effective_permissions",
