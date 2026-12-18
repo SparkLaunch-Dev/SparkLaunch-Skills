@@ -94,12 +94,13 @@ and obligations. The preceding service 1.10.0 replaced two generic command tools
 with 22 specific operations. Existing clients must rediscover tools and omit the old
 action and preparation-kind selectors; REST and persistence are unchanged.
 
-Deployment, hosted package consumption, native-host acceptance, marketplace
-publication, and real-user outcomes remain unverified for this candidate. The
-retained service 1.4.0 / 61-tool production observations are historical evidence.
-The Git package binds the replacement SparkLaunch App for host-managed connected
-accounts. The App is still an unpublished draft. Release requires App availability
-and a fresh two-account Codex test. See
+The public ChatGPT listing is live. On December 18, 2026, a signed-in Free
+account found SparkLaunch in the directory and opened the authorization page.
+This check stopped before account consent.
+
+The revised package in this repository still awaits release and native-host
+acceptance. Codex requires a separate check of the registered App and a fresh
+two-account test. The service 1.4.0 / 61-tool observations are historical. See
 [connected-account verification](docs/v-cycle/connected-accounts.md).
 See [release state](release-state.json), [local verification](submission/local-release-verification.md),
 and [earlier candidate notes](docs/release-history.md) for the details.
