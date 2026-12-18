@@ -33,3 +33,16 @@ class CustomMcpGuideTest(unittest.TestCase):
                          ["projects.get", "projects.list"])
         self.assertNotRegex(sample, r'"project_id":\s*\d+')
         self.assertIn("docs/custom-mcp.md", (ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_guided_setup_and_permission_boundaries(self):
+        for instruction in (
+            "https://sparklaun.ch/profile#ai-agent-connections",
+            "Meta Muse (Geas) → Get Client ID", "https://agent.meta.ai/api/hatch/oauth/callback",
+            "https://oauth.pstmn.io/v1/browser-callback", "Leave the client secret blank",
+            "Manage Permissions", "Review changes → Copy request", "Refresh connections",
+            "Disconnect", "sparkclose.model", "projects.list", "project_id",
+        ):
+            self.assertIn(instruction, GUIDE)
+        self.assertNotIn("slk_mcp_client_", GUIDE)
+        self.assertIn("custom-mcp.md#choose-a-connection",
+                      (ROOT / "docs/compatibility.md").read_text(encoding="utf-8"))

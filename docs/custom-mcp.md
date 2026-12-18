@@ -2,12 +2,49 @@
 
 ## For founders
 
-1. In the agent's **remote MCP** settings, add SparkLaunch as a **Streamable HTTP** server at `https://sparklaun.ch/api/mcp/`. Choose OAuth. Installing [SKILL.md](https://sparklaun.ch/SKILL.md) only supplies instructions.
-2. Start **Connect** in the agent. Sign in on SparkLaunch, check the return domain and grant only `projects.read` for the first test. Deny any unexpected request. Wait for the agent to confirm success.
-3. Ask the agent to list the projects you can access and wait for your selection. An empty result is valid. Check the signed-in account before creating anything.
-4. Review or disconnect access under **Profile → AI Agent Connections**. Start a fresh connection in the agent to change permissions.
+Installing [SKILL.md](https://sparklaun.ch/SKILL.md) gives your agent instructions.
+To let it work with your projects, open [Profile → AI Agent Connections](https://sparklaun.ch/profile#ai-agent-connections).
+If the agent already works, skip to [Change permissions](#change-permissions).
 
-**Meta Muse hosted connector.** The expected callback is `https://agent.meta.ai/api/hatch/oauth/callback`. Check for the return domain `agent.meta.ai`. If registration rejects it, report the error and callback without query parameters. Availability depends on deployment and the host supporting public OAuth with PKCE. The separate [Muse Code adapter](../adapters/muse/README.md) remains skills-only.
+### Choose a connection
+
+Select **Connect an AI Agent** and choose the host you use.
+
+| Host | Where to start | What to check |
+| --- | --- | --- |
+| ChatGPT or Codex | Select SparkLaunch in Apps or connected accounts if available. | Follow the host's sign-in prompt. |
+| Claude Code, Cursor or a supported Gemini CLI installation | Copy the MCP server URL into the remote MCP settings. | Use Streamable HTTP and start OAuth in the host. Check [adapter availability](compatibility.md#host-support). |
+| Meta Muse (Geas) | Choose **Meta Muse (Geas) → Get Client ID**. Add a custom connector in Meta Muse. | Match `https://agent.meta.ai/api/hatch/oauth/callback` exactly. The separate [Muse Code adapter](../adapters/muse/README.md) provides skills only. |
+| Postman in a browser | Choose **Postman (browser) → Get Client ID**. Select Authorization Code with PKCE. | Match `https://oauth.pstmn.io/v1/browser-callback` exactly. |
+| Other hosted agents with a Client ID field | Enter the provider's name and exact HTTPS callback. Match any published additional callbacks, scopes and refresh setting. | Select **Get Client ID**. New hosts need an approved callback or [verified metadata](#choose-a-registration-method). |
+
+For manual connections, copy the server URL `https://sparklaun.ch/api/mcp/` and
+the public **Client ID** into the agent. Leave the client secret blank and use
+PKCE with S256. Keep the final slash. Never put an API key, access token or project
+number in the Client ID field. The ID identifies the application and grants no access.
+
+### Verify access
+
+1. Start sign-in from the agent. Check the return domain on SparkLaunch and request only `projects.read` for the first test. Decline any unexpected request.
+2. Ask “List my SparkLaunch projects and wait for me to choose one.” An empty list is valid. Check the signed-in account if a project is missing.
+3. The agent uses the selected `project_id` from `projects.list` for project commands. Confirm the name before a write. See the read-only example below.
+4. Select **Refresh connections** in Profile and verify the agent's permissions.
+
+### Change permissions
+
+Choose **Manage Permissions** beside the connection. Keep the permissions you
+still need, search for additions and select **Review changes → Copy request**.
+Paste the request into the agent. It must start a new sign-in. Check the actual
+consent screen and approve only the intended permissions. Refresh connections
+to confirm the result. If no sign-in opens, check whether the host can request
+a new set of scopes.
+
+For SAFE modeling alone, add `sparkclose.model` and leave agreement preparation
+and closing unchecked. Your project role and plan still apply.
+
+**Removing access.** Leaving a permission out of the next request leaves existing
+grants unchanged. Use **Disconnect** on the specific old grant to revoke it.
+If you suspect unauthorized access, disconnect it immediately.
 
 ## For client developers
 
@@ -65,6 +102,8 @@ async def inspect_project(session, name):
 
 | Symptom | Action |
 | --- | --- |
+| Client ID field is empty | Use the matching preset in Profile. If copying fails, select the value and copy manually. |
+| No approval screen after copying a request | Paste the request into the agent and start sign-in there. Copying alone makes no changes. |
 | Skills installed, no tools | Configure the remote MCP connection and start a fresh session. |
 | Redirect rejected at registration | Check discovery, exact callback spelling, and metadata availability. Changing a project header cannot fix registration. |
 | Invalid authorization request | Restart in the host. Check the required fields and PKCE. Do not reuse the browser URL. |

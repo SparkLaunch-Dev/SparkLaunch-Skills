@@ -13,8 +13,10 @@ tree generates every host package and native catalog.
 
 ## Get started
 
-Using a custom agent or Meta Muse? See [Connect a custom AI agent](docs/custom-mcp.md)
-for OAuth, registration options and selecting a project.
+Open [AI Agent Connections](https://sparklaun.ch/profile#ai-agent-connections)
+to connect an agent or review access. See [Connect a custom AI agent](docs/custom-mcp.md)
+for host-specific instructions, copyable Client IDs and project selection.
+Already connected? [Change permissions](docs/custom-mcp.md#change-permissions).
 
 Choose your host and follow its setup guide. Protected tools use a SparkLaunch
 account and host-managed OAuth. Available actions depend on the selected project,
