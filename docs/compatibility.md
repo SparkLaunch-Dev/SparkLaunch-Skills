@@ -21,7 +21,8 @@ registration methods. A downloadable skill alone does not establish OAuth access
 | Claude Code | `plugins/claude/sparklaunch/` | Browser-based MCP OAuth through Claude Code | Native manifest and catalog validation passed; public catalog candidate, not directory-listed |
 | Cursor | `plugins/cursor/sparklaunch/` | Client-managed MCP OAuth | Apache-2.0 package and catalog candidate; native acceptance and Marketplace review pending |
 | Gemini CLI | `plugins/gemini/sparklaunch/` | `/mcp auth sparklaunch` through Gemini CLI | Enterprise/API-key-supported legacy-CLI candidate; individual Free/Pro/Ultra access moved to Antigravity CLI in June 2026; live proof remains pending |
-| Muse Code | `plugins/muse/sparklaunch/` | Disabled by design: Muse does not document the OAuth lifecycle SparkLaunch requires | Skills are packageable; protected tool parity is not claimed |
+| Muse Code | `plugins/muse/sparklaunch/` | `muse mcp login sparklaunch` through separately enabled user settings | Muse Code 1.5.0 install, production OAuth, synthetic account reads and logout passed. Full native workflow checks are pending. |
+| Muse consumer app | [Connector candidate](../submission/muse-connector.md) | Read-only scoped OAuth on a dedicated Muse profile | Meta validated both test accounts and listed five read-only tools. Approval is pending. |
 
 Google's [June 18, 2026 Gemini CLI notice](https://github.com/google-gemini/gemini-cli/discussions/28017) is the source for the individual-account transition in this table. The Gemini adapter remains distinct from an Antigravity plugin.
 

@@ -14,11 +14,15 @@ Select **Connect an AI Agent** and choose the host you use.
 | --- | --- | --- |
 | ChatGPT or Codex | Select SparkLaunch in Apps or connected accounts if available. | Follow the host's sign-in prompt. |
 | Claude Code, Cursor or a supported Gemini CLI installation | Copy the MCP server URL into the remote MCP settings. | Use Streamable HTTP and start OAuth in the host. Check [adapter availability](compatibility.md#host-support). |
-| Meta Muse (Geas) | Choose **Meta Muse (Geas) → Get Client ID**. Add a custom connector in Meta Muse. | Match `https://agent.meta.ai/api/hatch/oauth/callback` exactly. The separate [Muse Code adapter](../adapters/muse/README.md) provides skills only. |
+| Meta Muse (Geas) | Choose **Meta Muse (Geas) → Get Client ID**. Add a custom connector in Meta Muse. | Match `https://agent.meta.ai/api/hatch/oauth/callback` exactly. The separate [Muse Code plugin](../adapters/muse/README.md) uses its own OAuth sign-in. |
 | Postman in a browser | Choose **Postman (browser) → Get Client ID**. Select Authorization Code with PKCE. | Match `https://oauth.pstmn.io/v1/browser-callback` exactly. |
 | Other hosted agents with a Client ID field | Enter the provider's name and exact HTTPS callback. Match any published additional callbacks, scopes and refresh setting. | Select **Get Client ID**. New hosts need an approved callback or [verified metadata](#choose-a-registration-method). |
 
-For manual connections, copy the server URL `https://sparklaun.ch/api/mcp/` and
+The [Muse consumer connector](../submission/muse-connector.md) uses
+`https://sparklaun.ch/api/mcp/muse/` for five read-only tools. Its two scopes
+are `projects.read` and `landing.read`.
+
+For manual connections to the full service, copy the server URL `https://sparklaun.ch/api/mcp/` and
 the public **Client ID** into the agent. Leave the client secret blank and use
 PKCE with S256. Keep the final slash. Never put an API key, access token or project
 number in the Client ID field. The ID identifies the application and grants no access.

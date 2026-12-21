@@ -49,6 +49,12 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
                 from mcp_chatgpt_surface import CHATGPT_TOOL_NAMES, create_chatgpt_mcp_server
                 server = create_chatgpt_mcp_server(streamable_http_path="/")
                 expected_names = set(CHATGPT_TOOL_NAMES)
+            elif surface == "muse":
+                from mcp_muse_profile import MUSE_MCP_TOOL_SCOPES
+                from mcp_muse_surface import create_muse_mcp_server
+
+                server = create_muse_mcp_server()
+                expected_names = set(MUSE_MCP_TOOL_SCOPES)
             elif surface == "full":
                 server = create_mcp_server(streamable_http_path="/")
                 expected_names = set(MCP_TOOL_CONTRACTS)
@@ -71,10 +77,11 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
     tools: dict[str, object] = {}
     for name in sorted(expected_names):
         contract = MCP_TOOL_CONTRACTS[name]
+        descriptor = descriptor_by_name[name]
         tools[name] = {
             "contract": {
                 "title": contract.title,
-                "description": contract.description,
+                "description": descriptor.description if surface == "muse" else contract.description,
                 "required_scope": contract.required_scope,
                 "project_scoped": contract.project_scoped,
                 "read_only": contract.read_only,
@@ -84,7 +91,7 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
                 "privacy_class": contract.privacy_class,
                 "success_required": list(contract.success_required),
             },
-            "descriptor": descriptor_by_name[name].model_dump(
+            "descriptor": descriptor.model_dump(
                 by_alias=True, exclude_none=True
             ),
         }
@@ -97,6 +104,9 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
     if surface == "chatgpt":
         from mcp_oauth_service import MCP_OAUTH_TOOL_SCOPES
         snapshot["resource_scopes"] = sorted(MCP_OAUTH_TOOL_SCOPES)
+    elif surface == "muse":
+        from mcp_muse_profile import MUSE_MCP_SCOPES
+        snapshot["resource_scopes"] = sorted(MUSE_MCP_SCOPES)
     return snapshot
 
 
@@ -108,9 +118,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", type=Path, default=DEFAULT_BACKEND)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--surface", choices=("full", "chatgpt"), default="full")
+    parser.add_argument("--surface", choices=("full", "chatgpt", "muse"), default="full")
     args = parser.parse_args(argv)
-    output = ROOT / "contracts/chatgpt-tools.snapshot.json" if args.surface == "chatgpt" else OUTPUT
+    output = OUTPUT if args.surface == "full" else ROOT / "contracts" / f"{args.surface}-tools.snapshot.json"
     try:
         expected = _serialized(args.backend, args.surface)
     except (ImportError, OSError, RuntimeError, ValueError) as exc:

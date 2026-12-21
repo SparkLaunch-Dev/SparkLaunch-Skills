@@ -364,14 +364,8 @@ def test_non_openai_packages_do_not_leak_openai_agent_metadata() -> None:
             ).exists()
 
 
-def test_muse_package_is_explicitly_fail_closed_for_protected_mcp() -> None:
-    settings = json.loads(
-        (PACKAGE_ROOTS["muse"] / "settings.example.json").read_text(encoding="utf-8")
-    )
-    server = settings["mcp_servers"]["sparklaunch"]
-    assert server["enabled"] is False
-    assert server["headers"] == {}
+def test_muse_package_routes_protected_tools_through_host_oauth() -> None:
     for skill_path in (PACKAGE_ROOTS["muse"] / "skills").glob("*/SKILL.md"):
-        assert "Protected SparkLaunch MCP tools are not activated" in skill_path.read_text(
+        assert "muse mcp login sparklaunch --scope projects.read" in skill_path.read_text(
             encoding="utf-8"
         )

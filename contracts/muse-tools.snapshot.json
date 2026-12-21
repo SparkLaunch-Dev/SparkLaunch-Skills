@@ -1,0 +1,581 @@
+{
+  "resource_scopes": [
+    "landing.read",
+    "projects.read"
+  ],
+  "schema_version": 1,
+  "server_version": "1.11.0",
+  "tool_count": 5,
+  "tools": {
+    "landing.get_analytics": {
+      "contract": {
+        "description": "Retrieve private view, click, and submission analytics for a selected landing page.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "analytics_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "landing.read",
+        "success_required": [
+          "ok"
+        ],
+        "title": "Get landing analytics"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "landing.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get landing analytics"
+        },
+        "description": "Retrieve private view, click, and submission analytics for a selected landing page.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "days": {
+              "default": 30,
+              "title": "Days",
+              "type": "integer"
+            },
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "landing_project_id",
+            "project_id"
+          ],
+          "title": "get_landing_analyticsArguments",
+          "type": "object"
+        },
+        "name": "landing.get_analytics",
+        "outputSchema": {
+          "$defs": {
+            "LandingCounts": {
+              "additionalProperties": false,
+              "properties": {
+                "total_clicks": {
+                  "title": "Total Clicks",
+                  "type": "integer"
+                },
+                "total_submissions": {
+                  "title": "Total Submissions",
+                  "type": "integer"
+                },
+                "total_views": {
+                  "title": "Total Views",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total_views",
+                "total_clicks",
+                "total_submissions"
+              ],
+              "title": "LandingCounts",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "analytics": {
+              "$ref": "#/$defs/LandingCounts"
+            },
+            "days": {
+              "title": "Days",
+              "type": "integer"
+            },
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "landing_project_id",
+            "days",
+            "analytics"
+          ],
+          "title": "LandingAnalytics",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "landing.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get landing analytics"
+      }
+    },
+    "landing.get_project": {
+      "contract": {
+        "description": "Retrieve the ID, name, and publication status of one private landing page.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "landing.read",
+        "success_required": [
+          "ok"
+        ],
+        "title": "Get landing project"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "landing.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get landing project"
+        },
+        "description": "Retrieve the ID, name, and publication status of one private landing page.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "landing_project_id",
+            "project_id"
+          ],
+          "title": "get_landing_projectArguments",
+          "type": "object"
+        },
+        "name": "landing.get_project",
+        "outputSchema": {
+          "$defs": {
+            "LandingSummary": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status"
+              ],
+              "title": "LandingSummary",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "landing_project": {
+              "$ref": "#/$defs/LandingSummary"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "landing_project"
+          ],
+          "title": "LandingDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "landing.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get landing project"
+      }
+    },
+    "landing.list_projects": {
+      "contract": {
+        "description": "List private landing-page projects within the selected SparkLaunch project.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "landing.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items"
+        ],
+        "title": "List landing projects"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "landing.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List landing projects"
+        },
+        "description": "List private landing-page projects within the selected SparkLaunch project.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_landing_projectsArguments",
+          "type": "object"
+        },
+        "name": "landing.list_projects",
+        "outputSchema": {
+          "$defs": {
+            "LandingSummary": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status"
+              ],
+              "title": "LandingSummary",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/LandingSummary"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items"
+          ],
+          "title": "LandingList",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "landing.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List landing projects"
+      }
+    },
+    "projects.get": {
+      "contract": {
+        "description": "Retrieve one accessible private SparkLaunch business project, its current role, effective plan/role/token permissions and connection_permissions. Missing connection permissions require reconnecting and approving access, including for an owner; null means the legacy connection has no scope restriction. Missing effective permissions alone do not identify a plan restriction. Do not probe access with a write or recommend upgrading from that list alone.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "projects.read",
+        "success_required": [
+          "ok"
+        ],
+        "title": "Get SparkLaunch project"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "projects.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get SparkLaunch project"
+        },
+        "description": "Retrieve one accessible private SparkLaunch business project, its current role, effective plan/role/token permissions and connection_permissions. Missing connection permissions require reconnecting and approving access, including for an owner; null means the legacy connection has no scope restriction. Missing effective permissions alone do not identify a plan restriction. Do not probe access with a write or recommend upgrading from that list alone.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "projects_getArguments",
+          "type": "object"
+        },
+        "name": "projects.get",
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "connection_permissions": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Connection Permissions",
+              "type": "array"
+            },
+            "effective_permissions": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Effective Permissions",
+              "type": "array"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "project_role": {
+              "title": "Project Role",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok",
+            "project_id",
+            "name",
+            "project_role",
+            "effective_permissions",
+            "connection_permissions"
+          ],
+          "title": "ProjectAccess",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "projects.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get SparkLaunch project"
+      }
+    },
+    "projects.list": {
+      "contract": {
+        "description": "List every private SparkLaunch business project accessible to the authenticated user.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": false,
+        "read_only": true,
+        "required_scope": "projects.read",
+        "success_required": [
+          "ok",
+          "count",
+          "items"
+        ],
+        "title": "List SparkLaunch projects"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "projects.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List SparkLaunch projects"
+        },
+        "description": "List every private SparkLaunch business project accessible to the authenticated user.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "include_archived": {
+              "default": false,
+              "title": "Include Archived",
+              "type": "boolean"
+            }
+          },
+          "title": "projects_listArguments",
+          "type": "object"
+        },
+        "name": "projects.list",
+        "outputSchema": {
+          "$defs": {
+            "ProjectSummary": {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id",
+                "name"
+              ],
+              "title": "ProjectSummary",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/ProjectSummary"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "count",
+            "items"
+          ],
+          "title": "ProjectList",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "projects.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List SparkLaunch projects"
+      }
+    }
+  }
+}

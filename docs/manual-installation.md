@@ -11,7 +11,7 @@ can omit dependencies that generation adds from `src/recipes/`.
 | Claude Code | `plugins/claude/sparklaunch/` | Follow the [plugin installation guide](../adapters/claude/DISTRIBUTION.md). |
 | Cursor | `plugins/cursor/sparklaunch/` | Copy the complete package using the [local plugin guide](../adapters/cursor/DISTRIBUTION.md). |
 | Gemini CLI | `plugins/gemini/sparklaunch/` | Follow [extension setup and account eligibility](../adapters/gemini/README.md). |
-| Muse Code | Each directory inside `plugins/muse/sparklaunch/skills/` | Validate and install each complete directory using the [Muse guide](../adapters/muse/README.md). |
+| Muse Code | `plugins/muse/sparklaunch/` | Use the [native plugin and OAuth guide](../adapters/muse/README.md) to install all twelve skills. |
 
 Individual skill installation does not install a remote connection. Use a host's
 documented skill installer only when it supports local skill directories and
@@ -21,8 +21,8 @@ support for an unlisted AI client, Claude web, Gemini web or Antigravity from a
 different client's package.
 
 Let the host manage SparkLaunch sign-in and permission consent. Never paste
-credentials or authorization headers into skills or settings. Muse's protected
-MCP connection remains disabled; installing its skills does not enable tools.
+credentials or authorization headers into skills or settings. Muse Code's
+SparkLaunch connection is configured separately in user settings.
 The public ChatGPT upload is prepared separately from the App-bound native Git
 package; do not upload the native archive to the submission portal.
 

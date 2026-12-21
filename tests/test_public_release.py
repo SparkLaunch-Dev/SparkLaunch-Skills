@@ -278,11 +278,7 @@ def verified_document(monkeypatch, tmp_path):
             "surface": label,
             "results": {
                 check: {
-                    "status": (
-                        "not_applicable"
-                        if check in gate.NOT_APPLICABLE_CHECKS.get(label, frozenset())
-                        else "pass"
-                    ),
+                    "status": "pass",
                     "observation": "Synthetic unit-test fixture; not real acceptance evidence.",
                 }
                 for check in fields
@@ -299,11 +295,7 @@ def verified_document(monkeypatch, tmp_path):
         )
         record["reviewer" if label == "policy" else "client_version"] = "unit-test-only"
         if label != "policy":
-            not_applicable = gate.NOT_APPLICABLE_CHECKS.get(label, frozenset())
-            record["checks"] = {
-                check: "not_applicable" if check in not_applicable else "pass"
-                for check in gate.CHECKS
-            }
+            record["checks"] = dict.fromkeys(gate.CHECKS, "pass")
     return document, now
 
 
@@ -318,7 +310,7 @@ def verified_document(monkeypatch, tmp_path):
         lambda doc: doc["hosts"]["muse"].update(not_applicable_reason=""),
     ),
 )
-def test_not_applicable_checks_are_narrowly_scoped_to_muse(mutation):
+def test_muse_requires_full_native_acceptance_evidence(mutation):
     document = pending_document()
     mutation(document)
 
@@ -609,8 +601,9 @@ def test_publishing_workflows_require_shared_readiness_and_main():
     assert "Release Candidate" not in github_notes
     assert "has not been deployed" not in github_notes
     assert "remain unverified" not in github_notes
-    assert "skills-only package" in github_notes
-    assert "does not claim protected-tool parity for Muse" in github_notes
+    assert "native Muse Code plugin" in github_notes
+    assert "muse mcp login sparklaunch --scope projects.read" in github_notes
+    assert "skills-only package" not in github_notes
     workflow = (ROOT / ".github/workflows/release-readiness.yml").read_text()
     assert "validate_portal_prerequisites.py\n" in workflow
     assert "validate_public_release.py --live" in workflow

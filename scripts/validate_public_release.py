@@ -47,18 +47,6 @@ CHECKS = (
     "safe_write",
     "file_handoff",
 )
-NOT_APPLICABLE_CHECKS = {
-    "muse": frozenset(
-        {
-            "oauth_connect",
-            "scope_escalation",
-            "refresh",
-            "disconnect",
-            "safe_write",
-            "file_handoff",
-        }
-    )
-}
 MAX_AGE = timedelta(days=7)
 
 
@@ -113,7 +101,6 @@ def validate(
     if not isinstance(hosts, dict) or set(hosts) != set(HOSTS):
         return errors + ["Native-host evidence must enumerate all five hosts"]
     for host, record in hosts.items():
-        not_applicable = NOT_APPLICABLE_CHECKS.get(host, frozenset())
         expected_fields = {
             "status",
             "client_version",
@@ -122,38 +109,23 @@ def validate(
             "evidence_sha256",
             "checks",
         }
-        if not_applicable:
-            expected_fields.add("not_applicable_reason")
         if not isinstance(record, dict) or set(record) != expected_fields:
             errors.append(f"{host}: native-host evidence schema is invalid")
             continue
-        if not_applicable and (
-            not isinstance(record.get("not_applicable_reason"), str)
-            or len(record["not_applicable_reason"].strip()) < 20
-        ):
-            errors.append(f"{host}: not-applicable checks require a concrete reason")
         checks = record["checks"]
         if (
             not isinstance(checks, dict)
             or set(checks) != set(CHECKS)
             or any(
                 not isinstance(value, str)
-                or value not in {"pending", "pass", "fail", "not_applicable"}
+                or value not in {"pending", "pass", "fail"}
                 for value in checks.values()
-            )
-            or any(
-                (check in not_applicable) != (checks.get(check) == "not_applicable")
-                for check in CHECKS
             )
         ):
             errors.append(f"{host}: native check matrix is invalid")
         if record["status"] == "verified" and (
             not isinstance(checks, dict)
-            or any(
-                checks.get(check)
-                != ("not_applicable" if check in not_applicable else "pass")
-                for check in CHECKS
-            )
+            or any(checks.get(check) != "pass" for check in CHECKS)
         ):
             errors.append(
                 f"{host}: verified status requires every applicable native check to pass"
@@ -161,11 +133,7 @@ def validate(
         if (
             record["status"] == "pending"
             and isinstance(checks, dict)
-            and any(
-                checks.get(check)
-                != ("not_applicable" if check in not_applicable else "pending")
-                for check in CHECKS
-            )
+            and any(checks.get(check) != "pending" for check in CHECKS)
         ):
             errors.append(
                 f"{host}: partial observations belong in an evidence report, not a pending acceptance claim"
@@ -260,16 +228,12 @@ def _record_errors(
         if not isinstance(results, dict) or set(results) != set(required):
             errors.append(f"{label}: evidence report results are incomplete")
         else:
-            not_applicable = NOT_APPLICABLE_CHECKS.get(label, frozenset())
             for check in required:
                 result = results[check]
-                expected_status = (
-                    "not_applicable" if check in not_applicable else "pass"
-                )
                 if (
                     not isinstance(result, dict)
                     or set(result) != {"status", "observation"}
-                    or result.get("status") != expected_status
+                    or result.get("status") != "pass"
                     or not isinstance(result.get("observation"), str)
                     or len(result["observation"].strip()) < 20
                 ):

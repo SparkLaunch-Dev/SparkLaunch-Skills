@@ -23,7 +23,7 @@ MANIFESTS = {
     "claude": ".claude-plugin/plugin.json",
     "cursor": "plugin.json",
     "gemini": "gemini-extension.json",
-    "muse": "settings.example.json",  # A skills package, not an invented plugin manifest.
+    "muse": ".muse-plugin/plugin.json",
 }
 
 

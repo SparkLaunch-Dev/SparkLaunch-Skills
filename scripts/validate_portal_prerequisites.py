@@ -386,7 +386,7 @@ EXPECTED_DISTRIBUTION_STATE = {
     "claude": "local_public_catalog_candidate_not_listed",
     "cursor": "local_open_source_candidate_not_submitted",
     "gemini": "local_candidate",
-    "muse": "skills_candidate_protected_mcp_disabled",
+    "muse": "native_plugin_candidate_oauth_pending",
 }
 SENSITIVE_URL_PARAMETER_KEY_COMPONENTS = {
     "auth",

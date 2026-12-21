@@ -1,12 +1,11 @@
 {
   "schema_version": 1,
-  "mcp_servers": {
+  "mcpServers": {
     "sparklaunch": {
-      "transport": "streamable_http",
+      "type": "streamable-http",
       "url": "https://sparklaun.ch/api/mcp/",
-      "headers": {},
       "enabled": false,
-      "mode": "optional"
+      "required": false
     }
   }
 }

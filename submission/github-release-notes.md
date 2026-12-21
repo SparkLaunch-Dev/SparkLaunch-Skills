@@ -14,9 +14,10 @@ MCP contract source.
 - Keep authentication on the canonical SparkLaunch OAuth resource, with separate
   full-host and public ChatGPT MCP profiles;
   package publication does not grant account, project, plan, or workflow access.
-- Treat Muse Code as a skills-only package: its protected MCP configuration remains
-  disabled because Muse does not yet document the required OAuth lifecycle, so this
-  release does not claim protected-tool parity for Muse.
+- Install all twelve skills with the native Muse Code plugin. Enable the optional
+  SparkLaunch server separately in user settings and sign in with
+  `muse mcp login sparklaunch --scope projects.read`. The read-only Muse
+  consumer connector has a separate review process.
 - Preserve vendor-review boundaries: a GitHub release does not by itself mean a
   host directory, marketplace, or OpenAI submission has been approved.
 

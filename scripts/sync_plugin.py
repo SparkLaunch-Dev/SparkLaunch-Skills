@@ -384,6 +384,24 @@ def _package_files(adapter: Adapter, *, base_version: str) -> list[ExpectedFile]
         )
     _append(files, source=ROOT / "LICENSE", target=adapter.package_root / "LICENSE")
     _append(files, source=ROOT / "NOTICE", target=adapter.package_root / "NOTICE")
+    if adapter.host == "muse":
+        source = _configured_path(
+            adapter.root, "templates/plugin.json", label="Muse native manifest template"
+        )
+        manifest = json.loads(source.read_text(encoding="utf-8"))
+        manifest["version"] = base_version
+        manifest["capabilities"] = {
+            "skills": [
+                {"id": skill, "path": f"skills/{skill}/SKILL.md", "enabledDefault": True}
+                for skill in SKILLS
+            ]
+        }
+        _append(
+            files,
+            source=source,
+            target=adapter.package_root / ".muse-plugin" / "plugin.json",
+            content=(json.dumps(manifest, indent=2) + "\n").encode("utf-8"),
+        )
     if adapter.host == "openai":
         asset_root = adapter.root / "assets"
         for source in _tree_files(asset_root, label="OpenAI adapter assets"):

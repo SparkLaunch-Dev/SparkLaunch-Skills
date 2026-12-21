@@ -5,7 +5,7 @@
     "built_at": "2026-11-12T18:31:59Z",
     "server_version": "1.11.0",
     "tool_count": 138,
-    "content_sha256": "035c5d433cd4e72602f386110fcf8d1b780dfec31f66146122d81d1007afd760"
+    "content_sha256": "bc52f5ce2757f0614a7e10e1c150a3c54893db7c10f0f235bec449788dad08d5"
   },
   "policy_review": {
     "status": "pending",
@@ -89,16 +89,15 @@
       "observed_at": null,
       "evidence_path": null,
       "evidence_sha256": null,
-      "not_applicable_reason": "Muse Code is a skills-only package; its protected MCP server remains disabled until Muse supports the required OAuth lifecycle.",
       "checks": {
         "install": "pending",
         "skill_selection": "pending",
-        "oauth_connect": "not_applicable",
-        "scope_escalation": "not_applicable",
-        "refresh": "not_applicable",
-        "disconnect": "not_applicable",
-        "safe_write": "not_applicable",
-        "file_handoff": "not_applicable"
+        "oauth_connect": "pending",
+        "scope_escalation": "pending",
+        "refresh": "pending",
+        "disconnect": "pending",
+        "safe_write": "pending",
+        "file_handoff": "pending"
       }
     }
   }
