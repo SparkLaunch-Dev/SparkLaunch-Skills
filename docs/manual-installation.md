@@ -7,7 +7,7 @@ can omit dependencies that generation adds from `src/recipes/`.
 
 | Host | Complete generated source | Installation route |
 | --- | --- | --- |
-| ChatGPT / Codex | `plugins/sparklaunch/` | Use the plugin catalog and [connection guide](../adapters/openai/connection.md); the registered App must be available. |
+| ChatGPT / Codex | `plugins/sparklaunch/` | [Install in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b17abfe7e1081919f030c710620c61c) or use the Codex catalog. See the [connection guide](../adapters/openai/connection.md); the registered App must be available. |
 | Claude Code | `plugins/claude/sparklaunch/` | Follow the [plugin installation guide](../adapters/claude/DISTRIBUTION.md). |
 | Cursor | `plugins/cursor/sparklaunch/` | Copy the complete package using the [local plugin guide](../adapters/cursor/DISTRIBUTION.md). |
 | Gemini CLI | `plugins/gemini/sparklaunch/` | Follow [extension setup and account eligibility](../adapters/gemini/README.md). |

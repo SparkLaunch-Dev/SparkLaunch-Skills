@@ -13,6 +13,15 @@ tree generates every host package and native catalog.
 
 ## Get started
 
+**How do I use SparkLaunch in ChatGPT?** [Open SparkLaunch in the Plugin Directory](https://chatgpt.com/plugins/plugin_asdk_app_6b17abfe7e1081919f030c710620c61c),
+install it and connect your SparkLaunch account when prompted. In your chat, type
+`@SparkLaunch`, select SparkLaunch and ask “Help me validate my startup idea.”
+You can also use the tools menu. No repository download is needed for ChatGPT.
+
+**Can I use ChatGPT Free?** Try the listing while signed in. If installation is
+disabled, check the message shown for your plan, region or workspace. See the
+[connection guide](adapters/openai/connection.md) for missing actions or sign-in issues.
+
 Open [AI Agent Connections](https://sparklaun.ch/profile#ai-agent-connections)
 to connect an agent or review access. See [Connect a custom AI agent](docs/custom-mcp.md)
 for host-specific instructions, copyable Client IDs and project selection.
@@ -87,12 +96,13 @@ and obligations. The preceding service 1.10.0 replaced two generic command tools
 with 22 specific operations. Existing clients must rediscover tools and omit the old
 action and preparation-kind selectors; REST and persistence are unchanged.
 
-Deployment, hosted package consumption, native-host acceptance, marketplace
-publication, and real-user outcomes remain unverified for this candidate. The
-retained service 1.4.0 / 61-tool production observations are historical evidence.
-The Git package binds the replacement SparkLaunch App for host-managed connected
-accounts. The App is still an unpublished draft. Release requires App availability
-and a fresh two-account Codex test. See
+The public ChatGPT listing is live. On December 18, 2026, a signed-in Free
+account found SparkLaunch in the directory and opened the authorization page.
+This check stopped before account consent.
+
+The revised package in this repository still awaits release and native-host
+acceptance. Codex requires a separate check of the registered App and a fresh
+two-account test. The service 1.4.0 / 61-tool observations are historical. See
 [connected-account verification](docs/v-cycle/connected-accounts.md).
 See [release state](release-state.json), [local verification](submission/local-release-verification.md),
 and [earlier candidate notes](docs/release-history.md) for the details.
