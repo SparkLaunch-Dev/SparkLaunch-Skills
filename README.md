@@ -37,9 +37,10 @@ your role, granted permissions, and plan or purchased entitlement.
 | Claude Code | [Claude package](plugins/claude/sparklaunch/) | [Local setup and installation](adapters/claude/DISTRIBUTION.md) |
 | Cursor | [Cursor package](plugins/cursor/sparklaunch/) | [Local setup and distribution](adapters/cursor/DISTRIBUTION.md) |
 | Gemini CLI | [Gemini package](plugins/gemini/sparklaunch/) | [Setup and account compatibility](adapters/gemini/README.md) |
-| Muse Code | [Muse skills](plugins/muse/sparklaunch/) | [Skill installation](adapters/muse/README.md); protected MCP is disabled in this adapter |
+| Muse Code | [Muse Code plugin](plugins/muse/sparklaunch/) | [Installation and SparkLaunch sign-in](adapters/muse/README.md) |
+| Muse consumer app | [Connector review guide](submission/muse-connector.md) | Read-only landing-page reports, pending Meta approval |
 
-The Claude Code, Cursor and Gemini CLI MCP configurations use the full
+The Claude Code, Cursor, Gemini CLI and optional Muse Code configurations use the full
 Streamable HTTP endpoint:
 
 ```text

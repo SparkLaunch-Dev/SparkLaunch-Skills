@@ -108,21 +108,18 @@ For OpenAI, test ChatGPT and Codex separately within the `openai` report; also v
 UserInfo in a domain-restricted workspace using a mailbox with verified ownership.
 Claude Code skill installation is distinct from the Claude.ai connector directory.
 Gemini CLI requires an eligible supported account; this is not proof for Gemini web
-or Antigravity. Muse protected MCP stays disabled until its currently supported
-OAuth lifecycle (or a separately reviewed trusted bridge) is verified. A skills-only
-install cannot pass Muse's protected connection checks, so those six checks remain
-explicitly `not_applicable` with a concrete reason. Muse install and skill selection
-remain required and cannot use that status. Other hosts cannot use it at all.
+or Antigravity. For Muse Code, install the native plugin and enable the optional
+SparkLaunch server in [user settings](../adapters/muse/README.md). Run all eight
+checks against the full MCP endpoint. The consumer connector has a separate
+read-only profile and its walkthrough cannot establish Muse Code acceptance.
 
 ## Evidence format and policy review
 
 `submission/public-release.json` deliberately starts pending. When results exist,
 create a sanitized JSON report under `submission/evidence/` containing exactly
 `candidate`, `observed_at` (UTC), `surface` (host name or `policy`), and `results`.
-Each applicable result contains `status: "pass"` and a concrete `observation`; use
-the eight matrix keys for hosts. Muse's six protected-MCP results instead contain
-`status: "not_applicable"` and observations explaining the disabled boundary, matching
-the ledger's `not_applicable_reason`. The policy report instead contains
+Each result must contain `status: "pass"` and a concrete `observation`.
+Use all eight matrix keys for every host. The policy report contains
 `sparkclose_classification`, `platform_guidelines`, and `reviewer_access`.
 Record client version or policy reviewer, observation time, report path, normalized
 UTF-8/LF SHA-256, and matching check results in the ledger. The report and ledger must
@@ -173,8 +170,8 @@ Neither job submits to a host directory or claims vendor approval.
   `gemini extensions install https://github.com/SparkLaunch-Dev/SparkLaunch-Skills`.
   Add `gemini-cli-extension` to existing repository topics only when the released
   extension is ready for gallery indexing. Update with `gemini extensions update sparklaunch`.
-- Muse: distribute the skills archive only with its explicit protected-MCP limitation
-  until supported OAuth can be enabled safely. Do not advertise full five-host parity.
+- Distribute the Muse Code plugin with its optional, disabled settings example.
+  Keep the separate consumer connector review outside the release archive.
 
 Sources checked 2026-09-07: [OpenAI submission](https://developers.openai.com/plugins/deploy/submission),
 [Claude marketplaces](https://code.claude.com/docs/en/plugin-marketplaces),

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "name": "sparklaunch",
+  "displayName": "SparkLaunch",
+  "description": "Validate ideas, plan launches, manage sales and prepare fundraising in SparkLaunch.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "version": "0.11.5",
+  "capabilities": {
+    "skills": [
+      {
+        "id": "sparklaunch-platform",
+        "path": "skills/sparklaunch-platform/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-projects",
+        "path": "skills/sparklaunch-projects/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-idea-validation",
+        "path": "skills/sparklaunch-idea-validation/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-color-palettes",
+        "path": "skills/sparklaunch-color-palettes/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-logo-generation",
+        "path": "skills/sparklaunch-logo-generation/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-campaigns",
+        "path": "skills/sparklaunch-campaigns/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-landing-pages",
+        "path": "skills/sparklaunch-landing-pages/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-sales-crm",
+        "path": "skills/sparklaunch-sales-crm/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-incorporation",
+        "path": "skills/sparklaunch-incorporation/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-sparkcap",
+        "path": "skills/sparklaunch-sparkcap/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-sparkroom",
+        "path": "skills/sparklaunch-sparkroom/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "sparklaunch-sparkclose",
+        "path": "skills/sparklaunch-sparkclose/SKILL.md",
+        "enabledDefault": true
+      }
+    ]
+  }
+}

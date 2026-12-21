@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "sparklaunch",
+  "displayName": "SparkLaunch",
+  "description": "Validate ideas, plan launches, manage sales and prepare fundraising in SparkLaunch.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  }
+}

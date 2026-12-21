@@ -1,9 +1,9 @@
 {
   "host": "muse",
-  "format": "muse-code-skills",
+  "format": "muse-code-native",
   "package_path": "plugins/muse/sparklaunch",
   "connection_fragment": "connection.md",
-  "protected_mcp": "disabled",
+  "protected_mcp": "settings_oauth_opt_in",
   "static_files": [
     {
       "source": "settings.example.json",

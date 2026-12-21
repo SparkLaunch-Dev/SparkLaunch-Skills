@@ -31,7 +31,7 @@ HOST_MARKERS = {
     "claude": "Claude Code session",
     "cursor": "Cursor session",
     "gemini": "/mcp auth sparklaunch",
-    "muse": "Protected SparkLaunch MCP tools are not activated",
+    "muse": "muse mcp login sparklaunch",
 }
 RECIPE_REFERENCE = re.compile(r"recipes/([A-Za-z0-9_.-]+\.md)")
 EXPECTED_DESCRIPTOR_SCOPE_SETS: dict[str, frozenset[str]] = {
@@ -221,19 +221,29 @@ def _validate_manifest_contracts(errors: list[str]) -> dict[str, str]:
     if gemini.get("contextFileName") != "GEMINI.md":
         errors.append("Gemini manifest must bind GEMINI.md")
 
-    muse = _json(PACKAGE_ROOTS["muse"] / "settings.example.json", errors)
-    muse_server = ((muse.get("mcp_servers") or {}).get("sparklaunch") or {})
-    if muse.get("schema_version") != 1:
-        errors.append("Muse settings example must use schema_version 1")
-    if muse_server != {
-        "transport": "streamable_http",
-        "url": CANONICAL_MCP_URL,
-        "headers": {},
-        "enabled": False,
-        "mode": "optional",
+    muse = _json(PACKAGE_ROOTS["muse"] / ".muse-plugin" / "plugin.json", errors)
+    versions["muse"] = str(muse.get("version", ""))
+    if (
+        muse.get("schemaVersion") != 1
+        or muse.get("name") != "sparklaunch"
+        or muse.get("compat") != {"manifestDir": ".muse-plugin", "source": "native"}
+        or muse.get("capabilities") != {"skills": [
+            {"id": skill, "path": f"skills/{skill}/SKILL.md", "enabledDefault": True}
+            for skill in SKILLS
+        ]}
+    ):
+        errors.append("Muse native manifest must expose exactly the canonical skills")
+    muse_settings = _json(PACKAGE_ROOTS["muse"] / "settings.example.json", errors)
+    if muse_settings != {
+        "schema_version": 1,
+        "mcpServers": {"sparklaunch": {
+            "type": "streamable-http",
+            "url": CANONICAL_MCP_URL,
+            "enabled": False,
+            "required": False,
+        }},
     }:
-        errors.append("Muse protected server example must remain disabled and credential-free")
-    versions["muse"] = versions["openai"].split("+", 1)[0]
+        errors.append("Muse settings example must use optional, disabled HTTP without credentials")
     return versions
 
 
