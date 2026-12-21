@@ -9,8 +9,10 @@ repository root.
 
 ## Host support
 
-For independent remote MCP clients, including the hosted Meta Muse connector, see
-[custom agent setup](custom-mcp.md). Check live issuer discovery for available
+For hosted Meta Muse, Postman and independent remote MCP clients, see the
+[connection guide by host](custom-mcp.md#choose-a-connection). A setup preset
+provides a public Client ID. The host must still complete sign-in and consent.
+The table below covers packaged adapters. Check live issuer discovery for available
 registration methods. A downloadable skill alone does not establish OAuth access.
 
 | Host | Generated package | Protected MCP status | Distribution boundary |
