@@ -1,0 +1,6901 @@
+{
+  "prompts": [
+    {
+      "arguments": [],
+      "description": "Explain a landing page's recent performance and suggest one experiment.",
+      "name": "landing_report"
+    },
+    {
+      "arguments": [],
+      "description": "Summarize launch blockers and prioritize the next three tasks.",
+      "name": "launch_readiness"
+    },
+    {
+      "arguments": [],
+      "description": "Review investor room activity and link exposure without sharing access.",
+      "name": "room_review"
+    }
+  ],
+  "resource_scopes": [
+    "branding.read",
+    "campaigns.read",
+    "cap_table.model",
+    "cap_table.read",
+    "cap_table.scenarios",
+    "crm.dashboard",
+    "crm.read",
+    "email",
+    "founder_close.read",
+    "founder_ops.read",
+    "incorporation.read",
+    "landing.read",
+    "openid",
+    "projects.read",
+    "sparkclose.model",
+    "sparkclose.read",
+    "sparkroom.read",
+    "validation.read"
+  ],
+  "resources": [
+    {
+      "description": "Interpret landing-page event counts and the actual reporting period.",
+      "mimeType": "text/markdown",
+      "name": "Landing page metrics",
+      "uri": "sparklaunch://guides/landing-metrics"
+    },
+    {
+      "description": "Distinguish available evidence from open questions in a launch review.",
+      "mimeType": "text/markdown",
+      "name": "Launch readiness checklist",
+      "uri": "sparklaunch://guides/launch-readiness"
+    }
+  ],
+  "schema_version": 1,
+  "server_version": "1.11.0",
+  "tool_count": 47,
+  "tools": {
+    "branding.get_palette": {
+      "contract": {
+        "description": "Read one saved palette's name, favorite flag and hex colors.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "generated_asset",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "branding.read",
+        "success_required": [
+          "ok",
+          "palette"
+        ],
+        "title": "Get color palette"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "branding.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get color palette"
+        },
+        "description": "Read one saved palette's name, favorite flag and hex colors.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "palette_id": {
+              "title": "Palette Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "palette_id",
+            "project_id"
+          ],
+          "title": "get_paletteArguments",
+          "type": "object"
+        },
+        "name": "branding.get_palette",
+        "outputSchema": {
+          "$defs": {
+            "Palette": {
+              "additionalProperties": false,
+              "properties": {
+                "colors": {
+                  "items": {
+                    "pattern": "^#[0-9A-Fa-f]{6}$",
+                    "type": "string"
+                  },
+                  "title": "Colors",
+                  "type": "array"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "is_favorite": {
+                  "title": "Is Favorite",
+                  "type": "boolean"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "is_favorite",
+                "colors"
+              ],
+              "title": "Palette",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "palette": {
+              "$ref": "#/$defs/Palette"
+            }
+          },
+          "required": [
+            "ok",
+            "palette"
+          ],
+          "title": "PaletteDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "branding.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get color palette"
+      }
+    },
+    "branding.list_palettes": {
+      "contract": {
+        "description": "List saved palettes with favorite flags and hex colors.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "generated_asset",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "branding.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items"
+        ],
+        "title": "List color palettes"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "branding.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List color palettes"
+        },
+        "description": "List saved palettes with favorite flags and hex colors.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_palettesArguments",
+          "type": "object"
+        },
+        "name": "branding.list_palettes",
+        "outputSchema": {
+          "$defs": {
+            "Palette": {
+              "additionalProperties": false,
+              "properties": {
+                "colors": {
+                  "items": {
+                    "pattern": "^#[0-9A-Fa-f]{6}$",
+                    "type": "string"
+                  },
+                  "title": "Colors",
+                  "type": "array"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "is_favorite": {
+                  "title": "Is Favorite",
+                  "type": "boolean"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "is_favorite",
+                "colors"
+              ],
+              "title": "Palette",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Palette"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items"
+          ],
+          "title": "Palettes",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "branding.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List color palettes"
+      }
+    },
+    "campaign_stats": {
+      "contract": {
+        "description": "Read aggregate clicks, scans, submissions and verified conversions for a known campaign ID and window.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "analytics_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "campaigns.read",
+        "success_required": [
+          "ok",
+          "window",
+          "window_start",
+          "window_end",
+          "stats"
+        ],
+        "title": "Get campaign statistics"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "campaigns.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get campaign statistics"
+        },
+        "description": "Read aggregate clicks, scans, submissions and verified conversions for a known campaign ID and window.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "campaign_id": {
+              "title": "Campaign Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "window": {
+              "default": "30d",
+              "title": "Window",
+              "type": "string"
+            }
+          },
+          "required": [
+            "campaign_id",
+            "project_id"
+          ],
+          "title": "campaign_statsArguments",
+          "type": "object"
+        },
+        "name": "campaign_stats",
+        "outputSchema": {
+          "$defs": {
+            "CampaignTotals": {
+              "additionalProperties": false,
+              "properties": {
+                "campaign_id": {
+                  "title": "Campaign Id",
+                  "type": "integer"
+                },
+                "campaign_name": {
+                  "title": "Campaign Name",
+                  "type": "string"
+                },
+                "clicks": {
+                  "title": "Clicks",
+                  "type": "integer"
+                },
+                "conversions": {
+                  "title": "Conversions",
+                  "type": "integer"
+                },
+                "scans": {
+                  "title": "Scans",
+                  "type": "integer"
+                },
+                "submits": {
+                  "title": "Submits",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "campaign_id",
+                "campaign_name",
+                "clicks",
+                "scans",
+                "submits",
+                "conversions"
+              ],
+              "title": "CampaignTotals",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "stats": {
+              "$ref": "#/$defs/CampaignTotals"
+            },
+            "window": {
+              "title": "Window",
+              "type": "string"
+            },
+            "window_end": {
+              "title": "Window End",
+              "type": "string"
+            },
+            "window_start": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Window Start"
+            }
+          },
+          "required": [
+            "ok",
+            "window",
+            "window_start",
+            "window_end",
+            "stats"
+          ],
+          "title": "Campaign",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "campaigns.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get campaign statistics"
+      }
+    },
+    "cap_table.dilution_preview": {
+      "contract": {
+        "description": "Compare illustrative ownership scenarios without saving changes.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "cap_table_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "cap_table.read",
+        "success_required": [
+          "project_id",
+          "model",
+          "saved"
+        ],
+        "title": "Preview SparkCap dilution"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "cap_table.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Preview SparkCap dilution"
+        },
+        "description": "Compare illustrative ownership scenarios without saving changes.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cap_table_id": {
+              "exclusiveMinimum": 0,
+              "title": "Cap Table Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "cap_table_id"
+          ],
+          "title": "dilution_previewArguments",
+          "type": "object"
+        },
+        "name": "cap_table.dilution_preview",
+        "outputSchema": {
+          "$defs": {
+            "Dilution": {
+              "additionalProperties": false,
+              "properties": {
+                "cap_table_id": {
+                  "title": "Cap Table Id",
+                  "type": "integer"
+                },
+                "current_total_shares": {
+                  "title": "Current Total Shares",
+                  "type": "integer"
+                },
+                "founder_current_ownership": {
+                  "title": "Founder Current Ownership",
+                  "type": "number"
+                },
+                "scenarios": {
+                  "items": {
+                    "$ref": "#/$defs/Illustration"
+                  },
+                  "title": "Scenarios",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "cap_table_id",
+                "current_total_shares",
+                "founder_current_ownership",
+                "scenarios"
+              ],
+              "title": "Dilution",
+              "type": "object"
+            },
+            "Illustration": {
+              "additionalProperties": false,
+              "properties": {
+                "founder_ownership_after": {
+                  "title": "Founder Ownership After",
+                  "type": "number"
+                },
+                "investor_ownership": {
+                  "title": "Investor Ownership",
+                  "type": "number"
+                },
+                "pre_money_valuation": {
+                  "title": "Pre Money Valuation",
+                  "type": "number"
+                },
+                "raise_amount": {
+                  "title": "Raise Amount",
+                  "type": "number"
+                },
+                "scenario_name": {
+                  "title": "Scenario Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scenario_name",
+                "raise_amount",
+                "pre_money_valuation",
+                "founder_ownership_after",
+                "investor_ownership"
+              ],
+              "title": "Illustration",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/Dilution"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "saved": {
+              "const": false,
+              "title": "Saved",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "project_id",
+            "model",
+            "saved"
+          ],
+          "title": "Simulation[Dilution]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "cap_table.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Preview SparkCap dilution"
+      }
+    },
+    "cap_table.fully_diluted": {
+      "contract": {
+        "description": "Estimate aggregate fully diluted share counts without owner identities or changes.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "cap_table_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "cap_table.model",
+        "success_required": [
+          "project_id",
+          "model",
+          "saved"
+        ],
+        "title": "Model fully diluted ownership"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "cap_table.model"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Model fully diluted ownership"
+        },
+        "description": "Estimate aggregate fully diluted share counts without owner identities or changes.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cap_table_id": {
+              "exclusiveMinimum": 0,
+              "title": "Cap Table Id",
+              "type": "integer"
+            },
+            "conversion_valuation": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "maximum": 2000000000,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Conversion Valuation"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "cap_table_id"
+          ],
+          "title": "fully_dilutedArguments",
+          "type": "object"
+        },
+        "name": "cap_table.fully_diluted",
+        "outputSchema": {
+          "$defs": {
+            "FullyDiluted": {
+              "additionalProperties": false,
+              "properties": {
+                "cap_table_id": {
+                  "title": "Cap Table Id",
+                  "type": "integer"
+                },
+                "notes_count": {
+                  "title": "Notes Count",
+                  "type": "integer"
+                },
+                "safes_count": {
+                  "title": "Safes Count",
+                  "type": "integer"
+                },
+                "total_basic_shares": {
+                  "title": "Total Basic Shares",
+                  "type": "integer"
+                },
+                "total_conversion_shares": {
+                  "title": "Total Conversion Shares",
+                  "type": "integer"
+                },
+                "total_fully_diluted_shares": {
+                  "title": "Total Fully Diluted Shares",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "cap_table_id",
+                "total_basic_shares",
+                "total_conversion_shares",
+                "total_fully_diluted_shares",
+                "safes_count",
+                "notes_count"
+              ],
+              "title": "FullyDiluted",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/FullyDiluted"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "saved": {
+              "const": false,
+              "title": "Saved",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "project_id",
+            "model",
+            "saved"
+          ],
+          "title": "Simulation[FullyDiluted]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "cap_table.model"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Model fully diluted ownership"
+      }
+    },
+    "cap_table.get": {
+      "contract": {
+        "description": "Read a planning table's share totals and ownership basis.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "cap_table_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "cap_table.read",
+        "success_required": [
+          "project_id",
+          "cap_table",
+          "summary"
+        ],
+        "title": "Get SparkCap cap table"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "cap_table.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get SparkCap cap table"
+        },
+        "description": "Read a planning table's share totals and ownership basis.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cap_table_id": {
+              "exclusiveMinimum": 0,
+              "title": "Cap Table Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "cap_table_id"
+          ],
+          "title": "get_tableArguments",
+          "type": "object"
+        },
+        "name": "cap_table.get",
+        "outputSchema": {
+          "$defs": {
+            "Allocation": {
+              "additionalProperties": false,
+              "properties": {
+                "ownership_basis": {
+                  "title": "Ownership Basis",
+                  "type": "string"
+                },
+                "shares_remaining": {
+                  "title": "Shares Remaining",
+                  "type": "integer"
+                },
+                "total_shares_allocated": {
+                  "title": "Total Shares Allocated",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "ownership_basis",
+                "total_shares_allocated",
+                "shares_remaining"
+              ],
+              "title": "Allocation",
+              "type": "object"
+            },
+            "CapTable": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                },
+                "total_authorized_shares": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Total Authorized Shares"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status",
+                "total_authorized_shares"
+              ],
+              "title": "CapTable",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "cap_table": {
+              "$ref": "#/$defs/CapTable"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "summary": {
+              "$ref": "#/$defs/Allocation"
+            }
+          },
+          "required": [
+            "project_id",
+            "cap_table",
+            "summary"
+          ],
+          "title": "TableDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "cap_table.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get SparkCap cap table"
+      }
+    },
+    "cap_table.get_usage": {
+      "contract": {
+        "description": "Check cap table limits and counts, optionally for one table.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "cap_table_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "cap_table.read",
+        "success_required": [
+          "project_id",
+          "usage"
+        ],
+        "title": "Get SparkCap usage"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "cap_table.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get SparkCap usage"
+        },
+        "description": "Check cap table limits and counts, optionally for one table.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cap_table_id": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cap Table Id"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "get_usageArguments",
+          "type": "object"
+        },
+        "name": "cap_table.get_usage",
+        "outputSchema": {
+          "$defs": {
+            "Usage": {
+              "additionalProperties": false,
+              "properties": {
+                "cap_table_limit": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Cap Table Limit"
+                },
+                "cap_tables_used": {
+                  "title": "Cap Tables Used",
+                  "type": "integer"
+                },
+                "stakeholder_limit": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Stakeholder Limit"
+                },
+                "stakeholders_used": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Stakeholders Used"
+                }
+              },
+              "required": [
+                "cap_tables_used",
+                "cap_table_limit",
+                "stakeholder_limit",
+                "stakeholders_used"
+              ],
+              "title": "Usage",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            }
+          },
+          "required": [
+            "project_id",
+            "usage"
+          ],
+          "title": "TableUsage",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "cap_table.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get SparkCap usage"
+      }
+    },
+    "cap_table.hiring_impact": {
+      "contract": {
+        "description": "Estimate the option pool and dilution impact of hypothetical engineering hires without saving.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "cap_table_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "cap_table.scenarios",
+        "success_required": [
+          "project_id",
+          "model",
+          "saved"
+        ],
+        "title": "Model SparkCap hiring impact"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "cap_table.scenarios"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Model SparkCap hiring impact"
+        },
+        "description": "Estimate the option pool and dilution impact of hypothetical engineering hires without saving.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "cap_table_id": {
+              "exclusiveMinimum": 0,
+              "title": "Cap Table Id",
+              "type": "integer"
+            },
+            "company_stage": {
+              "default": "pre_seed",
+              "enum": [
+                "pre_seed",
+                "seed",
+                "series_a"
+              ],
+              "title": "Company Stage",
+              "type": "string"
+            },
+            "engineer_count": {
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Engineer Count",
+              "type": "integer"
+            },
+            "level": {
+              "default": "mid",
+              "enum": [
+                "junior",
+                "mid",
+                "senior"
+              ],
+              "title": "Level",
+              "type": "string"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "cap_table_id",
+            "engineer_count"
+          ],
+          "title": "hiring_impactArguments",
+          "type": "object"
+        },
+        "name": "cap_table.hiring_impact",
+        "outputSchema": {
+          "$defs": {
+            "Hiring": {
+              "additionalProperties": false,
+              "properties": {
+                "additional_pool_needed_shares": {
+                  "title": "Additional Pool Needed Shares",
+                  "type": "integer"
+                },
+                "company_stage": {
+                  "title": "Company Stage",
+                  "type": "string"
+                },
+                "current_option_pool_shares": {
+                  "title": "Current Option Pool Shares",
+                  "type": "integer"
+                },
+                "founder_dilution_percent": {
+                  "title": "Founder Dilution Percent",
+                  "type": "number"
+                },
+                "option_pool_sufficient": {
+                  "title": "Option Pool Sufficient",
+                  "type": "boolean"
+                },
+                "shares_needed": {
+                  "title": "Shares Needed",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "company_stage",
+                "current_option_pool_shares",
+                "shares_needed",
+                "option_pool_sufficient",
+                "additional_pool_needed_shares",
+                "founder_dilution_percent"
+              ],
+              "title": "Hiring",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/Hiring"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "saved": {
+              "const": false,
+              "title": "Saved",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "project_id",
+            "model",
+            "saved"
+          ],
+          "title": "Simulation[Hiring]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "cap_table.scenarios"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Model SparkCap hiring impact"
+      }
+    },
+    "cap_table.list": {
+      "contract": {
+        "description": "List planning cap tables, status and authorized share counts.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "cap_table_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "cap_table.read",
+        "success_required": [
+          "project_id",
+          "total",
+          "items"
+        ],
+        "title": "List SparkCap cap tables"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "cap_table.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List SparkCap cap tables"
+        },
+        "description": "List planning cap tables, status and authorized share counts.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_tablesArguments",
+          "type": "object"
+        },
+        "name": "cap_table.list",
+        "outputSchema": {
+          "$defs": {
+            "CapTable": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                },
+                "total_authorized_shares": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Total Authorized Shares"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status",
+                "total_authorized_shares"
+              ],
+              "title": "CapTable",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/CapTable"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "total",
+            "items"
+          ],
+          "title": "Tables",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "cap_table.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List SparkCap cap tables"
+      }
+    },
+    "cap_table.simulate_raise": {
+      "contract": {
+        "description": "Estimate share count and founder ownership after a hypothetical raise without saving.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "cap_table_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "cap_table.read",
+        "success_required": [
+          "project_id",
+          "model",
+          "saved"
+        ],
+        "title": "Simulate SparkCap raise"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "cap_table.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Simulate SparkCap raise"
+        },
+        "description": "Estimate share count and founder ownership after a hypothetical raise without saving.",
+        "inputSchema": {
+          "$defs": {
+            "RaiseInput": {
+              "additionalProperties": false,
+              "properties": {
+                "discount_rate": {
+                  "anyOf": [
+                    {
+                      "exclusiveMaximum": 1,
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Discount Rate"
+                },
+                "pre_money_valuation": {
+                  "anyOf": [
+                    {
+                      "exclusiveMinimum": 0,
+                      "maximum": 2000000000,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Pre Money Valuation"
+                },
+                "raise_amount": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 2000000000,
+                  "title": "Raise Amount",
+                  "type": "integer"
+                },
+                "round_type": {
+                  "default": "safe",
+                  "enum": [
+                    "safe",
+                    "note",
+                    "priced"
+                  ],
+                  "title": "Round Type",
+                  "type": "string"
+                },
+                "valuation_cap": {
+                  "anyOf": [
+                    {
+                      "exclusiveMinimum": 0,
+                      "maximum": 2000000000,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Valuation Cap"
+                }
+              },
+              "required": [
+                "raise_amount"
+              ],
+              "title": "RaiseInput",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "cap_table_id": {
+              "exclusiveMinimum": 0,
+              "title": "Cap Table Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "scenario": {
+              "$ref": "#/$defs/RaiseInput"
+            }
+          },
+          "required": [
+            "project_id",
+            "cap_table_id",
+            "scenario"
+          ],
+          "title": "simulate_raiseArguments",
+          "type": "object"
+        },
+        "name": "cap_table.simulate_raise",
+        "outputSchema": {
+          "$defs": {
+            "Raise": {
+              "additionalProperties": false,
+              "properties": {
+                "current_founder_percent": {
+                  "title": "Current Founder Percent",
+                  "type": "number"
+                },
+                "current_total_shares": {
+                  "title": "Current Total Shares",
+                  "type": "integer"
+                },
+                "post_raise_founder_percent": {
+                  "title": "Post Raise Founder Percent",
+                  "type": "number"
+                },
+                "post_raise_total_shares": {
+                  "title": "Post Raise Total Shares",
+                  "type": "integer"
+                },
+                "raise_amount": {
+                  "title": "Raise Amount",
+                  "type": "number"
+                },
+                "round_type": {
+                  "title": "Round Type",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "round_type",
+                "raise_amount",
+                "current_total_shares",
+                "current_founder_percent",
+                "post_raise_total_shares",
+                "post_raise_founder_percent"
+              ],
+              "title": "Raise",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/Raise"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "saved": {
+              "const": false,
+              "title": "Saved",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "project_id",
+            "model",
+            "saved"
+          ],
+          "title": "Simulation[Raise]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "cap_table.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Simulate SparkCap raise"
+      }
+    },
+    "crm.get_activities": {
+      "contract": {
+        "description": "List activity IDs, types and times for a project, contact or deal.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items"
+        ],
+        "title": "Get CRM activities"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get CRM activities"
+        },
+        "description": "List activity IDs, types and times for a project, contact or deal.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "deal_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Deal Id"
+            },
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "person_id": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Person Id"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "get_contact_activitiesArguments",
+          "type": "object"
+        },
+        "name": "crm.get_activities",
+        "outputSchema": {
+          "$defs": {
+            "Interaction": {
+              "additionalProperties": false,
+              "properties": {
+                "activity_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Activity At"
+                },
+                "activity_type": {
+                  "title": "Activity Type",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "activity_type",
+                "activity_at"
+              ],
+              "title": "Interaction",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Interaction"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items"
+          ],
+          "title": "Results[Interaction]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get CRM activities"
+      }
+    },
+    "crm.get_contact": {
+      "contract": {
+        "description": "Read a contact's name, title and type by ID.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "ok",
+          "contact"
+        ],
+        "title": "Get CRM contact"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get CRM contact"
+        },
+        "description": "Read a contact's name, title and type by ID.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "person_id": {
+              "title": "Person Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "person_id",
+            "project_id"
+          ],
+          "title": "get_contactArguments",
+          "type": "object"
+        },
+        "name": "crm.get_contact",
+        "outputSchema": {
+          "$defs": {
+            "Contact": {
+              "additionalProperties": false,
+              "properties": {
+                "first_name": {
+                  "title": "First Name",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "last_name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Last Name"
+                },
+                "person_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Person Type"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Title"
+                }
+              },
+              "required": [
+                "id",
+                "first_name",
+                "last_name",
+                "title",
+                "person_type"
+              ],
+              "title": "Contact",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "contact": {
+              "$ref": "#/$defs/Contact"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "contact"
+          ],
+          "title": "ContactDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get CRM contact"
+      }
+    },
+    "crm.get_contact_workspace": {
+      "contract": {
+        "description": "Read a contact and recent activity types and times, excluding notes and files.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "ok",
+          "workspace"
+        ],
+        "title": "Get contact workspace"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get contact workspace"
+        },
+        "description": "Read a contact and recent activity types and times, excluding notes and files.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "activity_limit": {
+              "default": 20,
+              "title": "Activity Limit",
+              "type": "integer"
+            },
+            "person_id": {
+              "title": "Person Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "person_id",
+            "project_id"
+          ],
+          "title": "get_contact_workspaceArguments",
+          "type": "object"
+        },
+        "name": "crm.get_contact_workspace",
+        "outputSchema": {
+          "$defs": {
+            "Contact": {
+              "additionalProperties": false,
+              "properties": {
+                "first_name": {
+                  "title": "First Name",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "last_name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Last Name"
+                },
+                "person_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Person Type"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Title"
+                }
+              },
+              "required": [
+                "id",
+                "first_name",
+                "last_name",
+                "title",
+                "person_type"
+              ],
+              "title": "Contact",
+              "type": "object"
+            },
+            "ContactHistory": {
+              "additionalProperties": false,
+              "properties": {
+                "activities": {
+                  "items": {
+                    "$ref": "#/$defs/Interaction"
+                  },
+                  "title": "Activities",
+                  "type": "array"
+                },
+                "person": {
+                  "$ref": "#/$defs/Contact"
+                }
+              },
+              "required": [
+                "person",
+                "activities"
+              ],
+              "title": "ContactHistory",
+              "type": "object"
+            },
+            "Interaction": {
+              "additionalProperties": false,
+              "properties": {
+                "activity_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Activity At"
+                },
+                "activity_type": {
+                  "title": "Activity Type",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "activity_type",
+                "activity_at"
+              ],
+              "title": "Interaction",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "workspace": {
+              "$ref": "#/$defs/ContactHistory"
+            }
+          },
+          "required": [
+            "ok",
+            "workspace"
+          ],
+          "title": "ContactWorkspace",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get contact workspace"
+      }
+    },
+    "crm.get_dashboard": {
+      "contract": {
+        "description": "Count sales or investor pipeline activity without initializing missing pipelines.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.dashboard",
+        "success_required": [
+          "project_id",
+          "view",
+          "metrics",
+          "deal_count"
+        ],
+        "title": "Get CRM dashboard"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.dashboard"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get CRM dashboard"
+        },
+        "description": "Count sales or investor pipeline activity without initializing missing pipelines.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "view": {
+              "default": "sales",
+              "title": "View",
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "get_dashboardArguments",
+          "type": "object"
+        },
+        "name": "crm.get_dashboard",
+        "outputSchema": {
+          "$defs": {
+            "InvestorCounts": {
+              "additionalProperties": false,
+              "properties": {
+                "committed": {
+                  "title": "Committed",
+                  "type": "integer"
+                },
+                "in_pipeline": {
+                  "title": "In Pipeline",
+                  "type": "integer"
+                },
+                "soft_commits": {
+                  "title": "Soft Commits",
+                  "type": "integer"
+                },
+                "total_investors": {
+                  "title": "Total Investors",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total_investors",
+                "in_pipeline",
+                "committed",
+                "soft_commits"
+              ],
+              "title": "InvestorCounts",
+              "type": "object"
+            },
+            "SalesCounts": {
+              "additionalProperties": false,
+              "properties": {
+                "inbox_new_count": {
+                  "title": "Inbox New Count",
+                  "type": "integer"
+                },
+                "open_deals": {
+                  "title": "Open Deals",
+                  "type": "integer"
+                },
+                "total_deals": {
+                  "title": "Total Deals",
+                  "type": "integer"
+                },
+                "won_deals": {
+                  "title": "Won Deals",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total_deals",
+                "open_deals",
+                "won_deals",
+                "inbox_new_count"
+              ],
+              "title": "SalesCounts",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "deal_count": {
+              "title": "Deal Count",
+              "type": "integer"
+            },
+            "metrics": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SalesCounts"
+                },
+                {
+                  "$ref": "#/$defs/InvestorCounts"
+                }
+              ],
+              "title": "Metrics"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "view": {
+              "enum": [
+                "sales",
+                "investor"
+              ],
+              "title": "View",
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "view",
+            "metrics",
+            "deal_count"
+          ],
+          "title": "Dashboard",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.dashboard"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get CRM dashboard"
+      }
+    },
+    "crm.get_lead": {
+      "contract": {
+        "description": "Read lead identity, company, title, classification, status and creation time.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "ok",
+          "lead"
+        ],
+        "title": "Get CRM lead"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get CRM lead"
+        },
+        "description": "Read lead identity, company, title, classification, status and creation time.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "lead_id": {
+              "title": "Lead Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "lead_id",
+            "project_id"
+          ],
+          "title": "get_leadArguments",
+          "type": "object"
+        },
+        "name": "crm.get_lead",
+        "outputSchema": {
+          "$defs": {
+            "Lead": {
+              "additionalProperties": false,
+              "properties": {
+                "company": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Company"
+                },
+                "created_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Created At"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "lead_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Lead Type"
+                },
+                "name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Name"
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Status"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Title"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "company",
+                "title",
+                "status",
+                "lead_type",
+                "created_at"
+              ],
+              "title": "Lead",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "lead": {
+              "$ref": "#/$defs/Lead"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "lead"
+          ],
+          "title": "LeadDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get CRM lead"
+      }
+    },
+    "crm.get_lead_workspace": {
+      "contract": {
+        "description": "Read a lead and timeline event types and dates without message or note bodies.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "ok",
+          "workspace"
+        ],
+        "title": "Get lead workspace"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get lead workspace"
+        },
+        "description": "Read a lead and timeline event types and dates without message or note bodies.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "lead_id": {
+              "title": "Lead Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "lead_id",
+            "project_id"
+          ],
+          "title": "get_lead_workspaceArguments",
+          "type": "object"
+        },
+        "name": "crm.get_lead_workspace",
+        "outputSchema": {
+          "$defs": {
+            "Lead": {
+              "additionalProperties": false,
+              "properties": {
+                "company": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Company"
+                },
+                "created_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Created At"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "lead_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Lead Type"
+                },
+                "name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Name"
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Status"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Title"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "company",
+                "title",
+                "status",
+                "lead_type",
+                "created_at"
+              ],
+              "title": "Lead",
+              "type": "object"
+            },
+            "LeadHistory": {
+              "additionalProperties": false,
+              "properties": {
+                "lead": {
+                  "$ref": "#/$defs/Lead"
+                },
+                "timeline": {
+                  "items": {
+                    "$ref": "#/$defs/TimelineEvent"
+                  },
+                  "title": "Timeline",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "lead",
+                "timeline"
+              ],
+              "title": "LeadHistory",
+              "type": "object"
+            },
+            "TimelineEvent": {
+              "additionalProperties": false,
+              "properties": {
+                "event_type": {
+                  "title": "Event Type",
+                  "type": "string"
+                },
+                "occurred_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Occurred At"
+                }
+              },
+              "required": [
+                "event_type",
+                "occurred_at"
+              ],
+              "title": "TimelineEvent",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "workspace": {
+              "$ref": "#/$defs/LeadHistory"
+            }
+          },
+          "required": [
+            "ok",
+            "workspace"
+          ],
+          "title": "LeadWorkspace",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get lead workspace"
+      }
+    },
+    "crm.list_deals": {
+      "contract": {
+        "description": "List deal IDs, names, types, stage IDs and status.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items"
+        ],
+        "title": "List CRM deals"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List CRM deals"
+        },
+        "description": "List deal IDs, names, types, stage IDs and status.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "deal_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Deal Type"
+            },
+            "limit": {
+              "default": 50,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Status"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_dealsArguments",
+          "type": "object"
+        },
+        "name": "crm.list_deals",
+        "outputSchema": {
+          "$defs": {
+            "Deal": {
+              "additionalProperties": false,
+              "properties": {
+                "deal_type": {
+                  "title": "Deal Type",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "stage_id": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Stage Id"
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Status"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "deal_type",
+                "status",
+                "stage_id"
+              ],
+              "title": "Deal",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Deal"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items"
+          ],
+          "title": "Results[Deal]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List CRM deals"
+      }
+    },
+    "crm.search_contacts": {
+      "contract": {
+        "description": "Find contacts by first name, last name or title. Returns names, titles, IDs and types.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items"
+        ],
+        "title": "Search CRM contacts"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Search CRM contacts"
+        },
+        "description": "Find contacts by first name, last name or title. Returns names, titles, IDs and types.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "person_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Person Type"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "query": {
+              "default": "",
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "search_contactsArguments",
+          "type": "object"
+        },
+        "name": "crm.search_contacts",
+        "outputSchema": {
+          "$defs": {
+            "Contact": {
+              "additionalProperties": false,
+              "properties": {
+                "first_name": {
+                  "title": "First Name",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "last_name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Last Name"
+                },
+                "person_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Person Type"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Title"
+                }
+              },
+              "required": [
+                "id",
+                "first_name",
+                "last_name",
+                "title",
+                "person_type"
+              ],
+              "title": "Contact",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Contact"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items"
+          ],
+          "title": "Results[Contact]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Search CRM contacts"
+      }
+    },
+    "crm.search_leads": {
+      "contract": {
+        "description": "Find leads by name, company or title, optionally filtered by status.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "crm.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items",
+          "total"
+        ],
+        "title": "Search CRM leads"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "crm.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Search CRM leads"
+        },
+        "description": "Find leads by name, company or title, optionally filtered by status.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "query": {
+              "default": "",
+              "title": "Query",
+              "type": "string"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Status"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "search_leadsArguments",
+          "type": "object"
+        },
+        "name": "crm.search_leads",
+        "outputSchema": {
+          "$defs": {
+            "Lead": {
+              "additionalProperties": false,
+              "properties": {
+                "company": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Company"
+                },
+                "created_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Created At"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "lead_type": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Lead Type"
+                },
+                "name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Name"
+                },
+                "status": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Status"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Title"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "company",
+                "title",
+                "status",
+                "lead_type",
+                "created_at"
+              ],
+              "title": "Lead",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Lead"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items",
+            "total"
+          ],
+          "title": "Leads",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "crm.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Search CRM leads"
+      }
+    },
+    "founder_close.get": {
+      "contract": {
+        "description": "Check one monthly close's completion gates and evidence freshness.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_reporting",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "founder_close.read",
+        "success_required": [
+          "project_id",
+          "close"
+        ],
+        "title": "Read a monthly close and report drafts"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "founder_close.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Read a monthly close and report drafts"
+        },
+        "description": "Check one monthly close's completion gates and evidence freshness.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "close_id": {
+              "exclusiveMinimum": 0,
+              "title": "Close Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "close_id"
+          ],
+          "title": "close_detailArguments",
+          "type": "object"
+        },
+        "name": "founder_close.get",
+        "outputSchema": {
+          "$defs": {
+            "CloseReview": {
+              "additionalProperties": false,
+              "properties": {
+                "completion_gates": {
+                  "items": {
+                    "$ref": "#/$defs/Gate"
+                  },
+                  "title": "Completion Gates",
+                  "type": "array"
+                },
+                "evidence_reviewed": {
+                  "title": "Evidence Reviewed",
+                  "type": "boolean"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "period": {
+                  "title": "Period",
+                  "type": "string"
+                },
+                "source_stale": {
+                  "title": "Source Stale",
+                  "type": "boolean"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "period",
+                "status",
+                "evidence_reviewed",
+                "source_stale",
+                "completion_gates"
+              ],
+              "title": "CloseReview",
+              "type": "object"
+            },
+            "Gate": {
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "title": "Key",
+                  "type": "string"
+                },
+                "label": {
+                  "title": "Label",
+                  "type": "string"
+                },
+                "passed": {
+                  "title": "Passed",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "passed"
+              ],
+              "title": "Gate",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "close": {
+              "$ref": "#/$defs/CloseReview"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "close"
+          ],
+          "title": "CloseDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "founder_close.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Read a monthly close and report drafts"
+      }
+    },
+    "founder_close.room_review": {
+      "contract": {
+        "description": "Review room item count and link controls with both monthly close and SparkRoom read access.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_reporting",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "founder_close.read",
+        "success_required": [
+          "project_id",
+          "room"
+        ],
+        "title": "Review a room before monthly reporting refresh"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "founder_close.read",
+                "sparkroom.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Review a room before monthly reporting refresh"
+        },
+        "description": "Review room item count and link controls with both monthly close and SparkRoom read access.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "room_id": {
+              "exclusiveMinimum": 0,
+              "title": "Room Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "room_id"
+          ],
+          "title": "room_reviewArguments",
+          "type": "object"
+        },
+        "name": "founder_close.room_review",
+        "outputSchema": {
+          "$defs": {
+            "LinkControl": {
+              "additionalProperties": false,
+              "properties": {
+                "expires_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Expires At"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "password_required": {
+                  "title": "Password Required",
+                  "type": "boolean"
+                },
+                "revoked_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Revoked At"
+                }
+              },
+              "required": [
+                "id",
+                "expires_at",
+                "revoked_at",
+                "password_required"
+              ],
+              "title": "LinkControl",
+              "type": "object"
+            },
+            "RoomReview": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "item_count": {
+                  "title": "Item Count",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "share_links": {
+                  "items": {
+                    "$ref": "#/$defs/LinkControl"
+                  },
+                  "title": "Share Links",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "item_count",
+                "share_links"
+              ],
+              "title": "RoomReview",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "room": {
+              "$ref": "#/$defs/RoomReview"
+            }
+          },
+          "required": [
+            "project_id",
+            "room"
+          ],
+          "title": "CloseRoom",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "founder_close.read",
+              "sparkroom.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Review a room before monthly reporting refresh"
+      }
+    },
+    "founder_close.workspace": {
+      "contract": {
+        "description": "List monthly closes with review status and evidence freshness.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_reporting",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "founder_close.read",
+        "success_required": [
+          "project_id",
+          "workspace"
+        ],
+        "title": "Review monthly Founder Closes"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "founder_close.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Review monthly Founder Closes"
+        },
+        "description": "List monthly closes with review status and evidence freshness.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "close_workspaceArguments",
+          "type": "object"
+        },
+        "name": "founder_close.workspace",
+        "outputSchema": {
+          "$defs": {
+            "Close": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence_reviewed": {
+                  "title": "Evidence Reviewed",
+                  "type": "boolean"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "period": {
+                  "title": "Period",
+                  "type": "string"
+                },
+                "source_stale": {
+                  "title": "Source Stale",
+                  "type": "boolean"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "period",
+                "status",
+                "evidence_reviewed",
+                "source_stale"
+              ],
+              "title": "Close",
+              "type": "object"
+            },
+            "History": {
+              "additionalProperties": false,
+              "properties": {
+                "closes": {
+                  "items": {
+                    "$ref": "#/$defs/Close"
+                  },
+                  "title": "Closes",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "closes"
+              ],
+              "title": "History",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "workspace": {
+              "$ref": "#/$defs/History"
+            }
+          },
+          "required": [
+            "project_id",
+            "workspace"
+          ],
+          "title": "CloseWorkspace",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "founder_close.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Review monthly Founder Closes"
+      }
+    },
+    "founder_ops.workspace": {
+      "contract": {
+        "description": "Review obligations, due occurrences and open tasks without owner identities or evidence.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_operations",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "founder_ops.read",
+        "success_required": [
+          "project_id",
+          "workspace"
+        ],
+        "title": "Review obligations and approved operations"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "founder_ops.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Review obligations and approved operations"
+        },
+        "description": "Review obligations, due occurrences and open tasks without owner identities or evidence.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "ops_workspaceArguments",
+          "type": "object"
+        },
+        "name": "founder_ops.workspace",
+        "outputSchema": {
+          "$defs": {
+            "Obligation": {
+              "additionalProperties": false,
+              "properties": {
+                "active": {
+                  "title": "Active",
+                  "type": "boolean"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "next_due_date": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Next Due Date"
+                },
+                "recurrence": {
+                  "title": "Recurrence",
+                  "type": "string"
+                },
+                "title": {
+                  "title": "Title",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "recurrence",
+                "next_due_date",
+                "active"
+              ],
+              "title": "Obligation",
+              "type": "object"
+            },
+            "Occurrence": {
+              "additionalProperties": false,
+              "properties": {
+                "due_date": {
+                  "title": "Due Date",
+                  "type": "string"
+                },
+                "due_state": {
+                  "title": "Due State",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "obligation_id": {
+                  "title": "Obligation Id",
+                  "type": "integer"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                },
+                "title": {
+                  "title": "Title",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "obligation_id",
+                "title",
+                "due_date",
+                "status",
+                "due_state"
+              ],
+              "title": "Occurrence",
+              "type": "object"
+            },
+            "OpenTask": {
+              "additionalProperties": false,
+              "properties": {
+                "due_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Due At"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "priority": {
+                  "title": "Priority",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                },
+                "title": {
+                  "title": "Title",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "status",
+                "priority",
+                "due_at"
+              ],
+              "title": "OpenTask",
+              "type": "object"
+            },
+            "Operations": {
+              "additionalProperties": false,
+              "properties": {
+                "as_of": {
+                  "title": "As Of",
+                  "type": "string"
+                },
+                "obligations": {
+                  "items": {
+                    "$ref": "#/$defs/Obligation"
+                  },
+                  "title": "Obligations",
+                  "type": "array"
+                },
+                "occurrences": {
+                  "items": {
+                    "$ref": "#/$defs/Occurrence"
+                  },
+                  "title": "Occurrences",
+                  "type": "array"
+                },
+                "open_tasks": {
+                  "items": {
+                    "$ref": "#/$defs/OpenTask"
+                  },
+                  "title": "Open Tasks",
+                  "type": "array"
+                }
+              },
+              "required": [
+                "as_of",
+                "obligations",
+                "occurrences",
+                "open_tasks"
+              ],
+              "title": "Operations",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "workspace": {
+              "$ref": "#/$defs/Operations"
+            }
+          },
+          "required": [
+            "project_id",
+            "workspace"
+          ],
+          "title": "OpsWorkspace",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "founder_ops.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Review obligations and approved operations"
+      }
+    },
+    "get_profile": {
+      "contract": {
+        "description": "Identify the connected account by ID and display name with identity and email consent. Email is omitted.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "authenticated_profile",
+        "project_scoped": false,
+        "read_only": true,
+        "required_scope": "openid",
+        "success_required": [
+          "id"
+        ],
+        "title": "Identify the connected SparkLaunch account"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "openid",
+                "email"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Identify the connected SparkLaunch account"
+        },
+        "description": "Identify the connected account by ID and display name with identity and email consent. Email is omitted.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {},
+          "title": "get_profileArguments",
+          "type": "object"
+        },
+        "name": "get_profile",
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Name"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "title": "Account",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "openid",
+              "email"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Identify the connected SparkLaunch account"
+      }
+    },
+    "incorporation.check_entitlement": {
+      "contract": {
+        "description": "Check incorporation access status without purchase or payment details.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "incorporation_case_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "incorporation.read",
+        "success_required": [
+          "entitled",
+          "status"
+        ],
+        "title": "Check incorporation entitlement"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "incorporation.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Check incorporation entitlement"
+        },
+        "description": "Check incorporation access status without purchase or payment details.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "incorporation_check_entitlementArguments",
+          "type": "object"
+        },
+        "name": "incorporation.check_entitlement",
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "entitled": {
+              "title": "Entitled",
+              "type": "boolean"
+            },
+            "status": {
+              "title": "Status",
+              "type": "string"
+            }
+          },
+          "required": [
+            "entitled",
+            "status"
+          ],
+          "title": "Entitlement",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "incorporation.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Check incorporation entitlement"
+      }
+    },
+    "incorporation.get_case": {
+      "contract": {
+        "description": "Read a formation case ID, draft version and status without participant data.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "incorporation_case_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "incorporation.read",
+        "success_required": [
+          "case_id",
+          "version",
+          "status"
+        ],
+        "title": "Get incorporation case"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "incorporation.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get incorporation case"
+        },
+        "description": "Read a formation case ID, draft version and status without participant data.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "title": "Case Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "case_id"
+          ],
+          "title": "incorporation_get_caseArguments",
+          "type": "object"
+        },
+        "name": "incorporation.get_case",
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "title": "Case Id",
+              "type": "string"
+            },
+            "status": {
+              "title": "Status",
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          "required": [
+            "case_id",
+            "version",
+            "status"
+          ],
+          "title": "FormationStatus",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "incorporation.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get incorporation case"
+      }
+    },
+    "incorporation.validate": {
+      "contract": {
+        "description": "Check an existing draft version for validation status only. No filing or purchase.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "incorporation_case_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "incorporation.read",
+        "success_required": [
+          "case_id",
+          "version",
+          "status"
+        ],
+        "title": "Validate incorporation draft"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "incorporation.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Validate incorporation draft"
+        },
+        "description": "Check an existing draft version for validation status only. No filing or purchase.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "title": "Case Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Version"
+            }
+          },
+          "required": [
+            "project_id",
+            "case_id"
+          ],
+          "title": "incorporation_validateArguments",
+          "type": "object"
+        },
+        "name": "incorporation.validate",
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "title": "Case Id",
+              "type": "string"
+            },
+            "status": {
+              "title": "Status",
+              "type": "string"
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          "required": [
+            "case_id",
+            "version",
+            "status"
+          ],
+          "title": "FormationStatus",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "incorporation.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Validate incorporation draft"
+      }
+    },
+    "landing.get_analytics": {
+      "contract": {
+        "description": "Retrieve private view, click, and submission analytics for a selected landing page.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "analytics_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "landing.read",
+        "success_required": [
+          "ok"
+        ],
+        "title": "Get landing analytics"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "landing.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get landing analytics"
+        },
+        "description": "Retrieve private view, click, and submission analytics for a selected landing page.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "days": {
+              "default": 30,
+              "title": "Days",
+              "type": "integer"
+            },
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "landing_project_id",
+            "project_id"
+          ],
+          "title": "get_landing_analyticsArguments",
+          "type": "object"
+        },
+        "name": "landing.get_analytics",
+        "outputSchema": {
+          "$defs": {
+            "LandingCounts": {
+              "additionalProperties": false,
+              "properties": {
+                "total_clicks": {
+                  "title": "Total Clicks",
+                  "type": "integer"
+                },
+                "total_submissions": {
+                  "title": "Total Submissions",
+                  "type": "integer"
+                },
+                "total_views": {
+                  "title": "Total Views",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total_views",
+                "total_clicks",
+                "total_submissions"
+              ],
+              "title": "LandingCounts",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "analytics": {
+              "$ref": "#/$defs/LandingCounts"
+            },
+            "days": {
+              "title": "Days",
+              "type": "integer"
+            },
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "landing_project_id",
+            "days",
+            "analytics"
+          ],
+          "title": "LandingAnalytics",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "landing.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get landing analytics"
+      }
+    },
+    "landing.get_leads": {
+      "contract": {
+        "description": "Page through captured submission IDs and timestamps without contact details.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "crm_personal_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "landing.read",
+        "success_required": [
+          "ok",
+          "landing_project_id",
+          "total",
+          "count",
+          "offset",
+          "items"
+        ],
+        "title": "Get landing leads"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "landing.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get landing leads"
+        },
+        "description": "Page through captured submission IDs and timestamps without contact details.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "limit": {
+              "default": 50,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "landing_project_id",
+            "project_id"
+          ],
+          "title": "get_landing_leadsArguments",
+          "type": "object"
+        },
+        "name": "landing.get_leads",
+        "outputSchema": {
+          "$defs": {
+            "Capture": {
+              "additionalProperties": false,
+              "properties": {
+                "created_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Created At"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "created_at"
+              ],
+              "title": "Capture",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Capture"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "offset": {
+              "title": "Offset",
+              "type": "integer"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "ok",
+            "landing_project_id",
+            "total",
+            "count",
+            "offset",
+            "items"
+          ],
+          "title": "Captures",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "landing.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get landing leads"
+      }
+    },
+    "landing.get_project": {
+      "contract": {
+        "description": "Retrieve the ID, name, and publication status of one private landing page.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "landing.read",
+        "success_required": [
+          "ok"
+        ],
+        "title": "Get landing project"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "landing.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get landing project"
+        },
+        "description": "Retrieve the ID, name, and publication status of one private landing page.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "landing_project_id": {
+              "title": "Landing Project Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "landing_project_id",
+            "project_id"
+          ],
+          "title": "get_landing_projectArguments",
+          "type": "object"
+        },
+        "name": "landing.get_project",
+        "outputSchema": {
+          "$defs": {
+            "LandingSummary": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status"
+              ],
+              "title": "LandingSummary",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "landing_project": {
+              "$ref": "#/$defs/LandingSummary"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "landing_project"
+          ],
+          "title": "LandingDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "landing.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get landing project"
+      }
+    },
+    "landing.list_projects": {
+      "contract": {
+        "description": "List private landing-page projects within the selected SparkLaunch project.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "landing.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items"
+        ],
+        "title": "List landing projects"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "landing.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List landing projects"
+        },
+        "description": "List private landing-page projects within the selected SparkLaunch project.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_landing_projectsArguments",
+          "type": "object"
+        },
+        "name": "landing.list_projects",
+        "outputSchema": {
+          "$defs": {
+            "LandingSummary": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status"
+              ],
+              "title": "LandingSummary",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/LandingSummary"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items"
+          ],
+          "title": "LandingList",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "landing.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List landing projects"
+      }
+    },
+    "projects.get": {
+      "contract": {
+        "description": "Retrieve one accessible private SparkLaunch business project, its current role, effective plan/role/token permissions and connection_permissions. Missing connection permissions require reconnecting and approving access, including for an owner; null means the legacy connection has no scope restriction. Missing effective permissions alone do not identify a plan restriction. Do not probe access with a write or recommend upgrading from that list alone.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "projects.read",
+        "success_required": [
+          "ok"
+        ],
+        "title": "Get SparkLaunch project"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "projects.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get SparkLaunch project"
+        },
+        "description": "Retrieve one accessible private SparkLaunch business project, its current role, effective plan/role/token permissions and connection_permissions. Missing connection permissions require reconnecting and approving access, including for an owner; null means the legacy connection has no scope restriction. Missing effective permissions alone do not identify a plan restriction. Do not probe access with a write or recommend upgrading from that list alone.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "projects_getArguments",
+          "type": "object"
+        },
+        "name": "projects.get",
+        "outputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "connection_permissions": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Connection Permissions",
+              "type": "array"
+            },
+            "effective_permissions": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Effective Permissions",
+              "type": "array"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "project_role": {
+              "title": "Project Role",
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok",
+            "project_id",
+            "name",
+            "project_role",
+            "effective_permissions",
+            "connection_permissions"
+          ],
+          "title": "ProjectAccess",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "projects.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get SparkLaunch project"
+      }
+    },
+    "projects.list": {
+      "contract": {
+        "description": "List every private SparkLaunch business project accessible to the authenticated user.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": false,
+        "read_only": true,
+        "required_scope": "projects.read",
+        "success_required": [
+          "ok",
+          "count",
+          "items"
+        ],
+        "title": "List SparkLaunch projects"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "projects.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List SparkLaunch projects"
+        },
+        "description": "List every private SparkLaunch business project accessible to the authenticated user.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "include_archived": {
+              "default": false,
+              "title": "Include Archived",
+              "type": "boolean"
+            }
+          },
+          "title": "projects_listArguments",
+          "type": "object"
+        },
+        "name": "projects.list",
+        "outputSchema": {
+          "$defs": {
+            "ProjectSummary": {
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "project_id",
+                "name"
+              ],
+              "title": "ProjectSummary",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/ProjectSummary"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ok",
+            "count",
+            "items"
+          ],
+          "title": "ProjectList",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "projects.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List SparkLaunch projects"
+      }
+    },
+    "sparkclose.get_investment": {
+      "contract": {
+        "description": "Check signature, approval, reconciliation and correction status for an investment.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "financing_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkclose.read",
+        "success_required": [
+          "project_id",
+          "investment"
+        ],
+        "title": "Inspect a SAFE investment"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkclose.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Inspect a SAFE investment"
+        },
+        "description": "Check signature, approval, reconciliation and correction status for an investment.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "investment_id": {
+              "exclusiveMinimum": 0,
+              "title": "Investment Id",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "investment_id"
+          ],
+          "title": "get_investmentArguments",
+          "type": "object"
+        },
+        "name": "sparkclose.get_investment",
+        "outputSchema": {
+          "$defs": {
+            "InvestmentStatus": {
+              "additionalProperties": false,
+              "properties": {
+                "approval_recorded": {
+                  "title": "Approval Recorded",
+                  "type": "boolean"
+                },
+                "correction_required": {
+                  "title": "Correction Required",
+                  "type": "boolean"
+                },
+                "currency": {
+                  "title": "Currency",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "reconciled": {
+                  "title": "Reconciled",
+                  "type": "boolean"
+                },
+                "signed": {
+                  "title": "Signed",
+                  "type": "boolean"
+                },
+                "state": {
+                  "title": "State",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "state",
+                "currency",
+                "signed",
+                "approval_recorded",
+                "reconciled",
+                "correction_required"
+              ],
+              "title": "InvestmentStatus",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "investment": {
+              "$ref": "#/$defs/InvestmentStatus"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "investment"
+          ],
+          "title": "InvestmentDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkclose.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Inspect a SAFE investment"
+      }
+    },
+    "sparkclose.get_scenario": {
+      "contract": {
+        "description": "Check whether a saved financing scenario is stale.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "financing_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkclose.read",
+        "success_required": [
+          "project_id",
+          "scenario"
+        ],
+        "title": "Inspect a saved SAFE scenario"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkclose.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Inspect a saved SAFE scenario"
+        },
+        "description": "Check whether a saved financing scenario is stale.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "scenario_id": {
+              "exclusiveMinimum": 0,
+              "title": "Scenario Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "scenario_id"
+          ],
+          "title": "get_scenarioArguments",
+          "type": "object"
+        },
+        "name": "sparkclose.get_scenario",
+        "outputSchema": {
+          "$defs": {
+            "ScenarioStatus": {
+              "additionalProperties": false,
+              "properties": {
+                "cap_table_id": {
+                  "title": "Cap Table Id",
+                  "type": "integer"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "stale": {
+                  "title": "Stale",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "cap_table_id",
+                "stale"
+              ],
+              "title": "ScenarioStatus",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "scenario": {
+              "$ref": "#/$defs/ScenarioStatus"
+            }
+          },
+          "required": [
+            "project_id",
+            "scenario"
+          ],
+          "title": "ScenarioDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkclose.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Inspect a saved SAFE scenario"
+      }
+    },
+    "sparkclose.list_investments": {
+      "contract": {
+        "description": "List investment IDs, currencies and states without amounts or investor identities.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "financing_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkclose.read",
+        "success_required": [
+          "project_id",
+          "total",
+          "items"
+        ],
+        "title": "List SparkClose investments"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkclose.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List SparkClose investments"
+        },
+        "description": "List investment IDs, currencies and states without amounts or investor identities.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_investmentsArguments",
+          "type": "object"
+        },
+        "name": "sparkclose.list_investments",
+        "outputSchema": {
+          "$defs": {
+            "Investment": {
+              "additionalProperties": false,
+              "properties": {
+                "currency": {
+                  "title": "Currency",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "state": {
+                  "title": "State",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "state",
+                "currency"
+              ],
+              "title": "Investment",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Investment"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "total",
+            "items"
+          ],
+          "title": "Page[Investment]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkclose.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List SparkClose investments"
+      }
+    },
+    "sparkclose.list_scenarios": {
+      "contract": {
+        "description": "List scenario names, IDs and source cap table IDs.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "financing_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkclose.read",
+        "success_required": [
+          "project_id",
+          "total",
+          "items"
+        ],
+        "title": "List SAFE scenarios"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkclose.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List SAFE scenarios"
+        },
+        "description": "List scenario names, IDs and source cap table IDs.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_scenariosArguments",
+          "type": "object"
+        },
+        "name": "sparkclose.list_scenarios",
+        "outputSchema": {
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "cap_table_id": {
+                  "title": "Cap Table Id",
+                  "type": "integer"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "cap_table_id"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Scenario"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "total",
+            "items"
+          ],
+          "title": "Page[Scenario]",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkclose.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List SAFE scenarios"
+      }
+    },
+    "sparkclose.model_safe": {
+      "contract": {
+        "description": "Estimate post-money SAFE exposure percentages without saving or issuing equity.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "financing_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkclose.model",
+        "success_required": [
+          "project_id",
+          "model"
+        ],
+        "title": "Model post-money SAFE exposure"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkclose.model"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Model post-money SAFE exposure"
+        },
+        "description": "Estimate post-money SAFE exposure percentages without saving or issuing equity.",
+        "inputSchema": {
+          "$defs": {
+            "Allocation": {
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 2000000000,
+                  "title": "Amount",
+                  "type": "integer"
+                },
+                "cap": {
+                  "exclusiveMinimum": 0,
+                  "maximum": 2000000000,
+                  "title": "Cap",
+                  "type": "integer"
+                },
+                "name": {
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "title": "Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "amount",
+                "cap"
+              ],
+              "title": "Allocation",
+              "type": "object"
+            },
+            "ModelInput": {
+              "additionalProperties": false,
+              "properties": {
+                "allocations": {
+                  "items": {
+                    "$ref": "#/$defs/Allocation"
+                  },
+                  "maxItems": 100,
+                  "title": "Allocations",
+                  "type": "array"
+                },
+                "cap_table_id": {
+                  "exclusiveMinimum": 0,
+                  "title": "Cap Table Id",
+                  "type": "integer"
+                },
+                "inclusion": {
+                  "default": "all",
+                  "enum": [
+                    "all",
+                    "signed",
+                    "funded"
+                  ],
+                  "title": "Inclusion",
+                  "type": "string"
+                },
+                "name": {
+                  "default": "SAFE scenario",
+                  "maxLength": 120,
+                  "minLength": 1,
+                  "title": "Name",
+                  "type": "string"
+                },
+                "pool_dilution_percent": {
+                  "anyOf": [
+                    {
+                      "maximum": 50.0,
+                      "minimum": 0.0,
+                      "type": "number"
+                    },
+                    {
+                      "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                      "type": "string"
+                    }
+                  ],
+                  "default": "0",
+                  "title": "Pool Dilution Percent"
+                },
+                "round_amount": {
+                  "anyOf": [
+                    {
+                      "exclusiveMinimum": 0,
+                      "maximum": 2000000000,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Round Amount"
+                },
+                "round_valuation": {
+                  "anyOf": [
+                    {
+                      "exclusiveMinimum": 0,
+                      "maximum": 2000000000,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Round Valuation"
+                },
+                "scenario_id": {
+                  "anyOf": [
+                    {
+                      "exclusiveMinimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Scenario Id"
+                }
+              },
+              "required": [
+                "cap_table_id"
+              ],
+              "title": "ModelInput",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/ModelInput"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "data"
+          ],
+          "title": "model_safeArguments",
+          "type": "object"
+        },
+        "name": "sparkclose.model_safe",
+        "outputSchema": {
+          "$defs": {
+            "Exposure": {
+              "additionalProperties": false,
+              "properties": {
+                "existing_holders_after_percent": {
+                  "title": "Existing Holders After Percent",
+                  "type": "string"
+                },
+                "existing_shares": {
+                  "title": "Existing Shares",
+                  "type": "integer"
+                },
+                "new_investors_percent": {
+                  "title": "New Investors Percent",
+                  "type": "string"
+                },
+                "new_pool_after_percent": {
+                  "title": "New Pool After Percent",
+                  "type": "string"
+                },
+                "safe_exposure_percent": {
+                  "title": "Safe Exposure Percent",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "existing_shares",
+                "safe_exposure_percent",
+                "existing_holders_after_percent",
+                "new_pool_after_percent",
+                "new_investors_percent"
+              ],
+              "title": "Exposure",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/Exposure"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "model"
+          ],
+          "title": "SafeEstimate",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkclose.model"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Model post-money SAFE exposure"
+      }
+    },
+    "sparkclose.readiness": {
+      "contract": {
+        "description": "Check an existing diligence workspace for readiness and issue counts. No workspace is created.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "financing_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkclose.read",
+        "success_required": [
+          "project_id",
+          "readiness"
+        ],
+        "title": "Review SparkClose readiness"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkclose.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Review SparkClose readiness"
+        },
+        "description": "Check an existing diligence workspace for readiness and issue counts. No workspace is created.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "readinessArguments",
+          "type": "object"
+        },
+        "name": "sparkclose.readiness",
+        "outputSchema": {
+          "$defs": {
+            "Readiness": {
+              "additionalProperties": false,
+              "properties": {
+                "blocking_issue_count": {
+                  "title": "Blocking Issue Count",
+                  "type": "integer"
+                },
+                "code": {
+                  "enum": [
+                    "blocked",
+                    "in_progress",
+                    "ready_to_share"
+                  ],
+                  "title": "Code",
+                  "type": "string"
+                },
+                "informational_issue_count": {
+                  "title": "Informational Issue Count",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "code",
+                "blocking_issue_count",
+                "informational_issue_count"
+              ],
+              "title": "Readiness",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "readiness": {
+              "$ref": "#/$defs/Readiness"
+            }
+          },
+          "required": [
+            "project_id",
+            "readiness"
+          ],
+          "title": "ReadinessSummary",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkclose.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Review SparkClose readiness"
+      }
+    },
+    "sparkroom.get": {
+      "contract": {
+        "description": "Check room status and whether investor uploads are enabled.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "investor_room_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkroom.read",
+        "success_required": [
+          "project_id",
+          "room"
+        ],
+        "title": "Inspect a SparkRoom"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkroom.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Inspect a SparkRoom"
+        },
+        "description": "Check room status and whether investor uploads are enabled.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "room_id": {
+              "exclusiveMinimum": 0,
+              "title": "Room Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "room_id"
+          ],
+          "title": "get_roomArguments",
+          "type": "object"
+        },
+        "name": "sparkroom.get",
+        "outputSchema": {
+          "$defs": {
+            "Room": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "investor_uploads_enabled": {
+                  "title": "Investor Uploads Enabled",
+                  "type": "boolean"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status",
+                "investor_uploads_enabled"
+              ],
+              "title": "Room",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "room": {
+              "$ref": "#/$defs/Room"
+            }
+          },
+          "required": [
+            "project_id",
+            "room"
+          ],
+          "title": "RoomDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkroom.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Inspect a SparkRoom"
+      }
+    },
+    "sparkroom.get_analytics": {
+      "contract": {
+        "description": "Read aggregate room views, downloads, link uses and active link count.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "investor_room_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkroom.read",
+        "success_required": [
+          "project_id",
+          "analytics"
+        ],
+        "title": "Read SparkRoom usage summary"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkroom.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Read SparkRoom usage summary"
+        },
+        "description": "Read aggregate room views, downloads, link uses and active link count.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "room_id": {
+              "exclusiveMinimum": 0,
+              "title": "Room Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "room_id"
+          ],
+          "title": "get_analyticsArguments",
+          "type": "object"
+        },
+        "name": "sparkroom.get_analytics",
+        "outputSchema": {
+          "$defs": {
+            "Activity": {
+              "additionalProperties": false,
+              "properties": {
+                "active_share_links": {
+                  "title": "Active Share Links",
+                  "type": "integer"
+                },
+                "total_downloads": {
+                  "title": "Total Downloads",
+                  "type": "integer"
+                },
+                "total_share_link_uses": {
+                  "title": "Total Share Link Uses",
+                  "type": "integer"
+                },
+                "total_views": {
+                  "title": "Total Views",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total_views",
+                "total_downloads",
+                "total_share_link_uses",
+                "active_share_links"
+              ],
+              "title": "Activity",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "analytics": {
+              "$ref": "#/$defs/Activity"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "analytics"
+          ],
+          "title": "RoomAnalytics",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkroom.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Read SparkRoom usage summary"
+      }
+    },
+    "sparkroom.list": {
+      "contract": {
+        "description": "List investor room IDs, names and status.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "investor_room_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkroom.read",
+        "success_required": [
+          "project_id",
+          "total",
+          "items"
+        ],
+        "title": "List SparkRoom investor rooms"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkroom.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List SparkRoom investor rooms"
+        },
+        "description": "List investor room IDs, names and status.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "include_archived": {
+              "default": false,
+              "title": "Include Archived",
+              "type": "boolean"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_roomsArguments",
+          "type": "object"
+        },
+        "name": "sparkroom.list",
+        "outputSchema": {
+          "$defs": {
+            "NamedRecord": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "name": {
+                  "title": "Name",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "status"
+              ],
+              "title": "NamedRecord",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/NamedRecord"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "total",
+            "items"
+          ],
+          "title": "Rooms",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkroom.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List SparkRoom investor rooms"
+      }
+    },
+    "sparkroom.list_documents": {
+      "contract": {
+        "description": "List project library document IDs, titles and categories.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "investor_room_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkroom.read",
+        "success_required": [
+          "project_id",
+          "total",
+          "items"
+        ],
+        "title": "Find SparkRoom library documents"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkroom.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Find SparkRoom library documents"
+        },
+        "description": "List project library document IDs, titles and categories.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Legal",
+                    "Financials",
+                    "Product",
+                    "Sales",
+                    "Security",
+                    "HR",
+                    "Other"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Category"
+            },
+            "limit": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_documentsArguments",
+          "type": "object"
+        },
+        "name": "sparkroom.list_documents",
+        "outputSchema": {
+          "$defs": {
+            "Document": {
+              "additionalProperties": false,
+              "properties": {
+                "category": {
+                  "title": "Category",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "title": {
+                  "title": "Title",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "category"
+              ],
+              "title": "Document",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Document"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "total",
+            "items"
+          ],
+          "title": "Documents",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkroom.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Find SparkRoom library documents"
+      }
+    },
+    "sparkroom.list_share_links": {
+      "contract": {
+        "description": "Check link status, password protection, expiry and use counts without URLs.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "investor_room_metadata",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "sparkroom.read",
+        "success_required": [
+          "project_id",
+          "items"
+        ],
+        "title": "Inspect SparkRoom sharing controls"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "sparkroom.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Inspect SparkRoom sharing controls"
+        },
+        "description": "Check link status, password protection, expiry and use counts without URLs.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "room_id": {
+              "exclusiveMinimum": 0,
+              "title": "Room Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "room_id"
+          ],
+          "title": "list_share_linksArguments",
+          "type": "object"
+        },
+        "name": "sparkroom.list_share_links",
+        "outputSchema": {
+          "$defs": {
+            "ShareStatus": {
+              "additionalProperties": false,
+              "properties": {
+                "active": {
+                  "title": "Active",
+                  "type": "boolean"
+                },
+                "expires_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Expires At"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "password_protected": {
+                  "title": "Password Protected",
+                  "type": "boolean"
+                },
+                "use_count": {
+                  "title": "Use Count",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "active",
+                "password_protected",
+                "expires_at",
+                "use_count"
+              ],
+              "title": "ShareStatus",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/ShareStatus"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "items"
+          ],
+          "title": "ShareStatuses",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "sparkroom.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Inspect SparkRoom sharing controls"
+      }
+    },
+    "tasks.list": {
+      "contract": {
+        "description": "List general project tasks, priorities, status and due dates.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "project_task_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "projects.read",
+        "success_required": [
+          "ok",
+          "project_id",
+          "total",
+          "count",
+          "offset",
+          "items"
+        ],
+        "title": "List project tasks"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "projects.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List project tasks"
+        },
+        "description": "List general project tasks, priorities, status and due dates.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 100,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed",
+                    "cancelled"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Status"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "tasks_listArguments",
+          "type": "object"
+        },
+        "name": "tasks.list",
+        "outputSchema": {
+          "$defs": {
+            "Task": {
+              "additionalProperties": false,
+              "properties": {
+                "due_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Due At"
+                },
+                "priority": {
+                  "title": "Priority",
+                  "type": "string"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                },
+                "task_id": {
+                  "title": "Task Id",
+                  "type": "integer"
+                },
+                "title": {
+                  "title": "Title",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "task_id",
+                "title",
+                "priority",
+                "status",
+                "due_at"
+              ],
+              "title": "Task",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Task"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "offset": {
+              "title": "Offset",
+              "type": "integer"
+            },
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "ok",
+            "project_id",
+            "total",
+            "count",
+            "offset",
+            "items"
+          ],
+          "title": "Tasks",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "projects.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List project tasks"
+      }
+    },
+    "validation.get_project": {
+      "contract": {
+        "description": "Check one validation study's name, status and update time.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "validation.read",
+        "success_required": [
+          "ok",
+          "validation_project"
+        ],
+        "title": "Get validation project"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "validation.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "Get validation project"
+        },
+        "description": "Check one validation study's name, status and update time.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "validation_project_id": {
+              "title": "Validation Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "validation_project_id",
+            "project_id"
+          ],
+          "title": "get_validation_project_toolArguments",
+          "type": "object"
+        },
+        "name": "validation.get_project",
+        "outputSchema": {
+          "$defs": {
+            "StudyDetail": {
+              "additionalProperties": false,
+              "properties": {
+                "business_name": {
+                  "title": "Business Name",
+                  "type": "string"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "project_id": {
+                  "title": "Project Id",
+                  "type": "integer"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                },
+                "updated_at": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Updated At"
+                }
+              },
+              "required": [
+                "id",
+                "business_name",
+                "status",
+                "project_id",
+                "updated_at"
+              ],
+              "title": "StudyDetail",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "ok": {
+              "const": true,
+              "title": "Ok",
+              "type": "boolean"
+            },
+            "validation_project": {
+              "$ref": "#/$defs/StudyDetail"
+            }
+          },
+          "required": [
+            "ok",
+            "validation_project"
+          ],
+          "title": "ValidationDetail",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "validation.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "Get validation project"
+      }
+    },
+    "validation.list_projects": {
+      "contract": {
+        "description": "List validation studies, status and available analysis sections.",
+        "destructive": false,
+        "idempotent": true,
+        "open_world": false,
+        "privacy_class": "founder_business_data",
+        "project_scoped": true,
+        "read_only": true,
+        "required_scope": "validation.read",
+        "success_required": [
+          "project_id",
+          "count",
+          "items"
+        ],
+        "title": "List validation projects"
+      },
+      "descriptor": {
+        "_meta": {
+          "securitySchemes": [
+            {
+              "scopes": [
+                "validation.read"
+              ],
+              "type": "oauth2"
+            }
+          ]
+        },
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true,
+          "title": "List validation projects"
+        },
+        "description": "List validation studies, status and available analysis sections.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "project_id": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "title": "list_validation_projectsArguments",
+          "type": "object"
+        },
+        "name": "validation.list_projects",
+        "outputSchema": {
+          "$defs": {
+            "StudySummary": {
+              "additionalProperties": false,
+              "properties": {
+                "business_name": {
+                  "title": "Business Name",
+                  "type": "string"
+                },
+                "has_competitor_analysis": {
+                  "title": "Has Competitor Analysis",
+                  "type": "boolean"
+                },
+                "has_market_analysis": {
+                  "title": "Has Market Analysis",
+                  "type": "boolean"
+                },
+                "has_tam_sam_som": {
+                  "title": "Has Tam Sam Som",
+                  "type": "boolean"
+                },
+                "id": {
+                  "title": "Id",
+                  "type": "integer"
+                },
+                "status": {
+                  "title": "Status",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "business_name",
+                "status",
+                "has_market_analysis",
+                "has_competitor_analysis",
+                "has_tam_sam_som"
+              ],
+              "title": "StudySummary",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "title": "Count",
+              "type": "integer"
+            },
+            "items": {
+              "items": {
+                "$ref": "#/$defs/StudySummary"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "project_id": {
+              "title": "Project Id",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "project_id",
+            "count",
+            "items"
+          ],
+          "title": "Studies",
+          "type": "object"
+        },
+        "securitySchemes": [
+          {
+            "scopes": [
+              "validation.read"
+            ],
+            "type": "oauth2"
+          }
+        ],
+        "title": "List validation projects"
+      }
+    }
+  }
+}
