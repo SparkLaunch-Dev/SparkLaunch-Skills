@@ -49,6 +49,17 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
                 from mcp_chatgpt_surface import CHATGPT_TOOL_NAMES, create_chatgpt_mcp_server
                 server = create_chatgpt_mcp_server(streamable_http_path="/")
                 expected_names = set(CHATGPT_TOOL_NAMES)
+            elif surface in ("muse-preview", "muse-write-preview"):
+                from mcp_muse_preview import READS, create_muse_preview
+
+                if surface == "muse-write-preview":
+                    from mcp_muse_write_preview import create_muse_write_preview
+                    server = create_muse_write_preview()
+                else:
+                    server = create_muse_preview()
+                expected_names = set(server.tool_scopes)
+                resources = asyncio.run(server.list_resources())
+                prompts = asyncio.run(server.list_prompts())
             elif surface == "muse":
                 from mcp_muse_profile import MUSE_MCP_TOOL_SCOPES
                 from mcp_muse_surface import create_muse_mcp_server
@@ -81,7 +92,7 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
         tools[name] = {
             "contract": {
                 "title": contract.title,
-                "description": descriptor.description if surface == "muse" else contract.description,
+                "description": descriptor.description if surface.startswith("muse") else contract.description,
                 "required_scope": contract.required_scope,
                 "project_scoped": contract.project_scoped,
                 "read_only": contract.read_only,
@@ -89,7 +100,12 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
                 "destructive": contract.destructive,
                 "idempotent": contract.idempotent,
                 "privacy_class": contract.privacy_class,
-                "success_required": list(contract.success_required),
+                # Local projections omit upstream write-version fields.
+                "success_required": (
+                    descriptor.outputSchema["required"]
+                    if surface in ("muse-preview", "muse-write-preview") and name in READS
+                    else list(contract.success_required)
+                ),
             },
             "descriptor": descriptor.model_dump(
                 by_alias=True, exclude_none=True
@@ -107,6 +123,13 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
     elif surface == "muse":
         from mcp_muse_profile import MUSE_MCP_SCOPES
         snapshot["resource_scopes"] = sorted(MUSE_MCP_SCOPES)
+    elif surface in ("muse-preview", "muse-write-preview"):
+        snapshot["resource_scopes"] = sorted(server.permission_scopes())
+        for key, entries in (("resources", resources), ("prompts", prompts)):
+            snapshot[key] = [
+                item.model_dump(mode="json", by_alias=True, exclude_none=True)
+                for item in sorted(entries, key=lambda item: item.name)
+            ]
     return snapshot
 
 
@@ -118,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", type=Path, default=DEFAULT_BACKEND)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--surface", choices=("full", "chatgpt", "muse"), default="full")
+    parser.add_argument("--surface", choices=("full", "chatgpt", "muse", "muse-preview", "muse-write-preview"), default="full")
     args = parser.parse_args(argv)
     output = OUTPUT if args.surface == "full" else ROOT / "contracts" / f"{args.surface}-tools.snapshot.json"
     try:
