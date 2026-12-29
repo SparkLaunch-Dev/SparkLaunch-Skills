@@ -5,7 +5,7 @@ manage customer relationships, prepare fundraising materials, and organize compa
 operations through a connected AI assistant.
 
 This repository provides twelve skills and native MCP package metadata for
-ChatGPT/Codex, Claude Code, Cursor, Gemini CLI, and Muse Code. One canonical source
+ChatGPT/Codex, Claude, Cursor, Gemini CLI, and Muse Code. One canonical source
 tree generates every host package and native catalog.
 
 [Workflow recipes](src/recipes/README.md) · [Contributing](CONTRIBUTING.md) ·
@@ -34,14 +34,18 @@ your role, granted permissions, and plan or purchased entitlement.
 | Host | Package | Setup and compatibility |
 | --- | --- | --- |
 | ChatGPT / Codex | [OpenAI package](plugins/sparklaunch/) | [Connection guide](adapters/openai/connection.md) and [release runbook](submission/public-release-runbook.md) |
-| Claude Code | [Claude package](plugins/claude/sparklaunch/) | [Local setup and installation](adapters/claude/DISTRIBUTION.md) |
+| Claude chat, Desktop, Cowork and Claude Code | [Claude plugin](plugins/claude/sparklaunch/) | [Install the ZIP or connect directly](adapters/claude/DISTRIBUTION.md) · [Review and sign-in status](submission/claude.md) |
 | Cursor | [Cursor package](plugins/cursor/sparklaunch/) | [Local setup and distribution](adapters/cursor/DISTRIBUTION.md) |
 | Gemini CLI | [Gemini package](plugins/gemini/sparklaunch/) | [Setup and account compatibility](adapters/gemini/README.md) |
 | Muse Code | [Muse Code plugin](plugins/muse/sparklaunch/) | [Installation and SparkLaunch sign-in](adapters/muse/README.md) |
 | Muse consumer app | [Connector review guide](submission/muse-connector.md) | Read-only landing-page reports, pending Meta approval |
 
-The Claude Code, Cursor, Gemini CLI and optional Muse Code configurations use the full
-Streamable HTTP endpoint:
+The Claude plugin and standalone connector use
+`https://sparklaun.ch/api/mcp/claude/` for the full 138-tool catalog.
+Existing connections on the shared server keep working.
+
+Manual connections, Cursor, Gemini CLI and the optional Muse Code configuration
+use the shared Streamable HTTP endpoint.
 
 ```text
 https://sparklaun.ch/api/mcp/

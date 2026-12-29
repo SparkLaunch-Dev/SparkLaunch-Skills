@@ -106,7 +106,7 @@ See [the requirement/evidence record](../docs/v-cycle/connected-accounts.md).
 
 For OpenAI, test ChatGPT and Codex separately within the `openai` report; also verify
 UserInfo in a domain-restricted workspace using a mailbox with verified ownership.
-Claude Code skill installation is distinct from the Claude.ai connector directory.
+Verify [Claude plugin installation and connector sign-in](claude.md) separately.
 Gemini CLI requires an eligible supported account; this is not proof for Gemini web
 or Antigravity. For Muse Code, install the native plugin and enable the optional
 SparkLaunch server in [user settings](../adapters/muse/README.md). Run all eight
@@ -161,8 +161,8 @@ Neither job submits to a host directory or claims vendor approval.
 - Claude: use the generated root marketplace catalog from the Git repository:
   `/plugin marketplace add SparkLaunch-Dev/SparkLaunch-Skills`, then
   `/plugin install sparklaunch@sparklaunch-skills`. Validate the plugin and catalog
-  with `claude plugin validate <path> --strict`. Submit the Claude.ai MCP connector
-  separately if directory distribution is desired.
+  with `claude plugin validate <path> --strict`. For directory distribution,
+  follow the [plugin bundle and MCP connector checklist](claude.md).
 - Cursor: submit the public repository through Cursor's publisher flow. The generated
   `.cursor-plugin/marketplace.json` points to the Apache-2.0 package. Native local
   testing remains required; license eligibility alone is not approval.

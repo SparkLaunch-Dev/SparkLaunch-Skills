@@ -2,8 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "sparklaunch",
   "displayName": "SparkLaunch",
-  "version": "0.11.1",
-  "description": "Connected founder workflows for launch, CRM, SparkCap, SparkRoom, SparkClose, and incorporation.",
+  "description": "Validate a startup idea, build a landing page, follow up with leads, and prepare for fundraising or incorporation with your SparkLaunch projects.",
   "author": {
     "name": "SparkLaunch",
     "email": "support@sparklaun.ch",

@@ -18,7 +18,7 @@ registration methods. A downloadable skill alone does not establish OAuth access
 | Host | Generated package | Protected MCP status | Distribution boundary |
 | --- | --- | --- | --- |
 | ChatGPT and Codex | `plugins/sparklaunch/` | Host-managed OAuth; existing ChatGPT submission and Codex metadata retained | [Public ChatGPT listing](https://chatgpt.com/plugins/plugin_asdk_app_6b17abfe7e1081919f030c710620c61c). Repository changes ship separately from the live version. |
-| Claude Code | `plugins/claude/sparklaunch/` | Browser-based MCP OAuth through Claude Code | Native manifest and catalog validation passed; public catalog candidate, not directory-listed |
+| Claude chat, Desktop, Cowork and Claude Code | `plugins/claude/sparklaunch/` | [Plugin or direct connector](../adapters/claude/DISTRIBUTION.md) with browser OAuth | Local candidate. [Hosted and loopback sign-in](../submission/claude.md) require compatible server support and live verification. |
 | Cursor | `plugins/cursor/sparklaunch/` | Client-managed MCP OAuth | Apache-2.0 package and catalog candidate; native acceptance and Marketplace review pending |
 | Gemini CLI | `plugins/gemini/sparklaunch/` | `/mcp auth sparklaunch` through Gemini CLI | Enterprise/API-key-supported legacy-CLI candidate; individual Free/Pro/Ultra access moved to Antigravity CLI in June 2026; live proof remains pending |
 | Muse Code | `plugins/muse/sparklaunch/` | `muse mcp login sparklaunch` through separately enabled user settings | Muse Code 1.5.0 install, production OAuth, synthetic account reads and logout passed. Full native workflow checks are pending. |
@@ -26,7 +26,10 @@ registration methods. A downloadable skill alone does not establish OAuth access
 
 Google's [June 18, 2026 Gemini CLI notice](https://github.com/google-gemini/gemini-cli/discussions/28017) is the source for the individual-account transition in this table. The Gemini adapter remains distinct from an Antigravity plugin.
 
-All enabled packages connect to the same Streamable HTTP endpoint:
+The Claude plugin and direct connector use `https://sparklaun.ch/api/mcp/claude/`.
+Both expose the full tool catalog. Changing URLs requires a fresh Claude sign-in.
+The shared Streamable HTTP endpoint remains available for manual connections
+and existing clients.
 
 ```text
 https://sparklaun.ch/api/mcp/

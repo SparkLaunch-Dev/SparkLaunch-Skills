@@ -2,7 +2,7 @@
   "mcpServers": {
     "sparklaunch": {
       "type": "http",
-      "url": "https://sparklaun.ch/api/mcp/"
+      "url": "https://sparklaun.ch/api/mcp/claude/"
     }
   }
 }
