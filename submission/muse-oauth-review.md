@@ -1,6 +1,14 @@
 # Muse OAuth and reviewer walkthrough
 
-This guide covers the SparkLaunch consumer connector. The local rehearsal uses
+For the 121-tool connector at `/api/mcp/muse/`, use the
+[canonical Muse Agent review guide](muse-public.md) and
+[34-scope access requirements](muse-public-access.txt). Each credential-test
+grant now receives its own synthetic workspace. Validate both accounts again
+after moving the existing submission to the canonical endpoint.
+
+## Archived five-tool walkthrough
+
+This historical rehearsal used
 the real SparkLaunch API and Streamable HTTP handlers with disposable SQLite
 data and an in-process test client. The two `.test` origins identify the local
 service and test callback inside the harness.

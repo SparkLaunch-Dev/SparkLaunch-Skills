@@ -1,5 +1,8 @@
 # SparkLaunch for the Muse consumer app
 
+For the proposed 121-tool update, use the [public Muse Agent review draft](muse-public.md).
+This page archives the original five-tool submission. Its counts and permissions are historical.
+
 **Application submitted December 20, 2026.** SparkLaunch's consumer connector lets founders check
 landing-page status and private aggregate analytics in Muse. It uses the shared
 SparkLaunch MCP runtime. [Meta Connector Guidelines](https://platform.muse.ai/docs)
@@ -21,7 +24,7 @@ hosted region list, account restrictions and request quotas remain open.
 
 ## Tool documentation
 
-Run `python scripts/build_muse_connector.py` from the repo root for a JSON catalog
+Run `python scripts/build_muse_connector.py --pilot` from the repo root for a JSON catalog
 with the endpoint's input and output schemas, permissions and classification.
 Its exported contract is in [muse-tools.snapshot.json](../contracts/muse-tools.snapshot.json).
 The candidate exposes `/api/mcp/muse/` when explicitly enabled. Its OAuth

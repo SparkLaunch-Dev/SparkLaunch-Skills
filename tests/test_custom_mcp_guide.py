@@ -38,6 +38,8 @@ class CustomMcpGuideTest(unittest.TestCase):
         for instruction in (
             "https://sparklaun.ch/profile#ai-agent-connections",
             "Meta Muse (Geas) → Get Client ID", "https://agent.meta.ai/api/hatch/oauth/callback",
+            "Muse Agent", "https://sparklaun.ch/api/mcp/muse/",
+            "https://sparklaun.ch/api/mcp/oauth/revoke", "After disconnecting in Muse",
             "https://oauth.pstmn.io/v1/browser-callback", "Leave the client secret blank",
             "Manage Permissions", "Review changes → Copy request", "Refresh connections",
             "Disconnect", "sparkclose.model", "projects.list", "project_id",
