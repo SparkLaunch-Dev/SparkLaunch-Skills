@@ -21614,6 +21614,7 @@
                 "roles": {
                   "items": {
                     "enum": [
+                      "employee",
                       "incorporator",
                       "director",
                       "officer",
