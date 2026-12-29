@@ -38,7 +38,7 @@ your role, granted permissions, and plan or purchased entitlement.
 | Cursor | [Cursor package](plugins/cursor/sparklaunch/) | [Local setup and distribution](adapters/cursor/DISTRIBUTION.md) |
 | Gemini CLI | [Gemini package](plugins/gemini/sparklaunch/) | [Setup and account compatibility](adapters/gemini/README.md) |
 | Muse Code | [Muse Code plugin](plugins/muse/sparklaunch/) | [Installation and SparkLaunch sign-in](adapters/muse/README.md) |
-| Muse consumer app | [Connector review guide](submission/muse-connector.md) | Read-only landing-page reports, pending Meta approval |
+| Muse Agent | [Connector review guide](submission/muse-public.md) | 121 tools, two resources and three prompts. Canonical endpoint pending deployment and review. |
 
 The Claude plugin and standalone connector use
 `https://sparklaun.ch/api/mcp/claude/` for the full 138-tool catalog.

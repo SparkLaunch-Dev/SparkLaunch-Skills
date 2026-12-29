@@ -19,9 +19,23 @@ Select **Connect an AI Agent** and choose the host you use.
 | Postman in a browser | Choose **Postman (browser) → Get Client ID**. Select Authorization Code with PKCE. | Match `https://oauth.pstmn.io/v1/browser-callback` exactly. |
 | Other hosted agents with a Client ID field | Enter the provider's name and exact HTTPS callback. Match any published additional callbacks, scopes and refresh setting. | Select **Get Client ID**. New hosts need an approved callback or [verified metadata](#choose-a-registration-method). |
 
-The [Muse consumer connector](../submission/muse-connector.md) uses
-`https://sparklaun.ch/api/mcp/muse/` for five read-only tools. Its two scopes
-are `projects.read` and `landing.read`.
+For a private **Muse Agent** connection, copy the setup
+request from **Connect an AI Agent** in SparkLaunch. Use a new custom
+connector for `https://sparklaun.ch/api/mcp/muse/`. Require Muse
+to set its native OAuth revocation URL to
+`https://sparklaun.ch/api/mcp/oauth/revoke` along with automatic registration,
+public client authentication and PKCE S256. Stop before consent if the
+revocation URL cannot be configured. Start with `projects.read`.
+
+After disconnecting in Muse, select **Refresh connections** in SparkLaunch.
+If the Muse authorization remains, select **Disconnect** on that entry.
+Older private connectors need to be set up again to include the revocation
+URL. Keep unrelated connections in place.
+
+After rollout the [public Muse Agent connector](../submission/muse-public.md)
+uses the same URL and offers 121 tools. Connections made before the
+change keep their original permissions. Start a new connection to move
+from the previous URL or authorize additional tools.
 
 For manual connections to the full service, copy the server URL `https://sparklaun.ch/api/mcp/` and
 the public **Client ID** into the agent. Leave the client secret blank and use

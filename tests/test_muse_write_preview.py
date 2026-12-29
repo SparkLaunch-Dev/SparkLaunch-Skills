@@ -19,9 +19,15 @@ def test_isolated_write_inventory(inputs):
     snapshot, writes, chatgpt, submitted, reads = inputs
     catalog = build_write_preview(*inputs)
     assert catalog["status"] == "local-write-preview"
-    assert len(catalog["tools"]) == 75
+    assert len(catalog["tools"]) == 121
+    assert len(catalog["scopes"]) == 34
+    assert len(WRITE_RULES) == 73
+    assert set(WRITE_RULES) == {n for n, v in chatgpt["tools"].items() if not v["contract"]["read_only"]}
     assert set(catalog["scopes"]) - set(reads["resource_scopes"]) == {
         "projects.write", "crm.write", "crm.activity.write", "landing.write", "campaigns.write", "logos.write",
+        "cap_table.write", "branding.write", "validation.write",
+        "founder_ops.write", "founder_close.write", "sparkroom.write",
+        "sparkclose.write", "sparkroom.share", "incorporation.write", "incorporation.submit",
     }
     assert len(build_catalog(snapshot, submitted)["tools"]) == 5
     assert len(build_preview(snapshot, reads, chatgpt, submitted)["tools"]) == 47
@@ -38,6 +44,11 @@ def test_isolated_write_inventory(inputs):
         assert any(key.endswith("Pending") for key in schema.get("$defs", {})) == confirm
         assert tool["project_scoped"] == (name != "projects.create")
         assert tool["open_world"] == (name.startswith(("campaign_", "shortlink_")) or name in {
+            "sparkroom.add_documents", "sparkroom.update_item", "sparkroom.remove_item",
+            "sparkroom.create_share_link", "sparkroom.revoke_share_link",
+            "founder_close.refresh_room",
+            "cap_table.update", "cap_table.delete", "cap_table.create_stakeholder",
+            "cap_table.update_stakeholder", "cap_table.delete_stakeholder",
             "landing.publish", "projects.invite_collaborator",
         })
         assert (tool["open_world"] or tool["destructive"]) == confirm
@@ -57,13 +68,116 @@ def test_isolated_write_inventory(inputs):
     assert "recipient" not in invitation and invitation["delivery_status"]["const"] == "suppressed"
 
 
+def test_local_formation_scenarios_and_rooms(inputs):
+    _, _, chatgpt, _, reads = inputs
+    tools = {tool["name"]: tool for tool in build_write_preview(*inputs)["tools"]}
+    assert chatgpt["tools"].keys() == tools.keys()
+    for name in ("sparkroom.get", "sparkroom.list_documents", "sparkroom.list_share_links", "sparkclose.model_safe"):
+        assert tools[name]["outputSchema"] != reads["tools"][name]["descriptor"]["outputSchema"]
+    assert tools["sparkclose.save_scenario"]["required_scopes"] == [
+        "sparkclose.write", "sparkclose.read", "sparkclose.model",
+    ]
+    assert tools["sparkroom.create_share_link"]["required_scopes"] == ["sparkroom.share", "sparkroom.read"]
+    draft = tools["incorporation.update_draft"]["inputSchema"]
+    assert "confirmation_token" in draft["properties"] and "draft" in draft["required"]
+    assert "draft_file" not in draft["properties"] and "MCPFileReference" not in draft["$defs"]
+    assert "business_address" not in draft["$defs"]["MCPIncorporationDraftInput"]["properties"]
+    assert "address" not in draft["$defs"]["MCPIncorporationFounderDraft"]["properties"]
+
+
+@pytest.mark.parametrize("change", [
+    "share_url", "room_patch", "room_version", "share_scope", "file", "address", "delivery", "handoff", "source",
+])
+def test_reject_finance_drift(inputs, change):
+    entries = inputs[1]["tools"]
+
+    def descriptor(name):
+        return entries[name]["descriptor"]
+
+    share = descriptor("sparkroom.create_share_link")
+    draft = descriptor("incorporation.update_draft")["inputSchema"]
+    if change == "share_url":
+        share["outputSchema"]["$defs"]["Shared"]["properties"]["share_url"] = {"type": "string"}
+    elif change == "room_patch":
+        del descriptor("sparkroom.update")["inputSchema"]["$defs"]["RoomChanges"]["minProperties"]
+    elif change == "room_version":
+        descriptor("sparkroom.get")["outputSchema"]["required"].remove("version")
+    elif change == "share_scope":
+        share["securitySchemes"][0]["scopes"].remove("sparkroom.read")
+    elif change == "file":
+        draft["properties"]["draft_file"] = {"type": "object"}
+    elif change == "address":
+        draft["$defs"]["MCPIncorporationFounderDraft"]["properties"]["address"] = {"type": "string"}
+    elif change == "delivery":
+        output = descriptor("incorporation.prepare_action_center")["outputSchema"]
+        output["$defs"]["Checkpoint"]["properties"]["delivery"]["const"] = "sent"
+    elif change == "handoff":
+        output = descriptor("incorporation.submit_to_sparklaunch")["outputSchema"]
+        output["$defs"]["Handoff"]["properties"]["simulated"]["const"] = False
+    elif change == "source":
+        descriptor("sparkclose.model_safe")["outputSchema"]["$defs"]["VersionedExposure"]["required"].remove("source_version")
+    with pytest.raises(ValueError):
+        build_write_preview(*inputs)
+
+
+def test_founder_contracts(inputs):
+    _, _, chatgpt, _, reads = inputs
+    tools = {t["name"]: t for t in build_write_preview(*inputs)["tools"]}
+    for family, count in (("founder_ops", 13), ("founder_close", 10)):
+        expected = {k for k, v in chatgpt["tools"].items()
+                    if k.startswith(family + ".") and not v["contract"]["read_only"]}
+        assert len(expected) == count
+        assert expected == {k for k in WRITE_RULES if k.startswith(family + ".")}
+        for name in expected:
+            scopes = [family + ".write", family + ".read"]
+            if name == "founder_close.refresh_room":
+                scopes += ["sparkroom.read", "sparkroom.write"]
+            assert tools[name]["required_scopes"] == scopes
+            assert tools[name]["requires_confirmation"]
+            models = tools[name]["outputSchema"]["$defs"]
+            assert ("ReviewedReport" in models) == (name in {
+                "founder_close.approve_report", "founder_close.publish_report",
+            })
+            if name == "founder_close.save_financials":
+                assert {"currency", "revenue", "expenses", "cash_balance", "headcount"} <= set(
+                    models["FinancialReview"]["required"]
+                )
+    assert "Report" not in reads["tools"]["founder_close.get"]["descriptor"]["outputSchema"]["$defs"]
+    assert "markdown" not in tools["founder_close.get"]["outputSchema"]["$defs"]["Report"]["properties"]
+
+
+def test_planning_contracts(inputs):
+    _, _, chatgpt, _, reads = inputs
+    tools = {t["name"]: t for t in build_write_preview(*inputs)["tools"]}
+    domains = ("validation.", "branding.", "cap_table.")
+    assert {k for k in WRITE_RULES if k.startswith(domains)} == {
+        k for k, t in chatgpt["tools"].items() if k.startswith(domains) and not t["contract"]["read_only"]
+    }
+    assert "version" in tools["cap_table.get"]["outputSchema"]["required"]
+    assert "version" not in reads["tools"]["cap_table.get"]["descriptor"]["outputSchema"]["properties"]
+    for name in ("validation.start_analysis", "branding.generate_palette"):
+        assert tools[name]["outputSchema"]["properties"]["simulated"]["const"] is True
+    for name in [k for k in WRITE_RULES if k.startswith("cap_table.") and k != "cap_table.create"]:
+        schema = tools[name]["inputSchema"]
+        assert "expected_version" in schema["required"]
+        assert schema["properties"]["expected_version"]["pattern"] == "^[a-f0-9]{64}$"
+        assert "TablePending" in tools[name]["outputSchema"]["$defs"]
+
+
 def test_local_crm_and_campaign_receipts(inputs):
     _, _, chatgpt, _, _ = inputs
     tools = {t["name"]: t for t in build_write_preview(*inputs)["tools"]}
     crm_writes = {k for k, t in chatgpt["tools"].items()
                   if k.startswith("crm.") and not t["contract"]["read_only"]}
     assert {k for k in WRITE_RULES if k.startswith("crm.")} == crm_writes
-    assert "crm.get_business_card_import" not in tools
+    status = tools["crm.get_business_card_import"]
+    assert status["classification"] == "read" and status["required_scope"] == "crm.write"
+    assert not status["sensitive_write"] and status["project_scoped"]
+    assert set(status["inputSchema"]["properties"]) == {"project_id", "import_intent_id"}
+    assert set(status["outputSchema"]["properties"]) == {
+        "project_id", "import_intent_id", "status", "retryable", "expires_at",
+        "result_person_id", "result_activity_id", "error_code",
+    }
     intent = tools["crm.prepare_business_card_import"]["outputSchema"]["properties"]
     assert intent["action_url"]["type"] == "null"
     assert {"import_intent_id", "expires_at", "expires_in_seconds"} <= intent.keys()
@@ -75,8 +189,36 @@ def test_local_crm_and_campaign_receipts(inputs):
     assert set(capture["$defs"]["Capture"]["properties"]) == {"lead_id", "verified_email"}
 
 
+@pytest.mark.parametrize("change", ["scope", "url", "worker", "error", "intent", "project", "open", "write"])
+def test_reject_card_status_drift(inputs, change):
+    _, profile, _, _, reads = inputs
+    name = "crm.get_business_card_import"
+    assert name not in reads["tools"]
+    descriptor = profile["tools"][name]["descriptor"]
+    schema, output = descriptor["inputSchema"], descriptor["outputSchema"]
+    if change == "scope":
+        descriptor["securitySchemes"][0]["scopes"] = ["crm.read"]
+    elif change in {"url", "worker"}:
+        field = "action_url" if change == "url" else "processing_token"
+        output["properties"][field] = {"type": "string"}
+    elif change == "error":
+        output["properties"]["error_code"] = {"type": "string"}
+    elif change == "intent":
+        del schema["properties"]["import_intent_id"]["pattern"]
+    elif change == "project":
+        schema["required"].remove("project_id")
+    elif change == "open":
+        output["additionalProperties"] = True
+    elif change == "write":
+        descriptor["annotations"]["readOnlyHint"] = False
+    with pytest.raises(ValueError):
+        build_write_preview(*inputs)
+
+
 @pytest.mark.parametrize("change", [
     "scope", "destructive", "append", "extra", "key", "read", "upstream", "permission",
+    "table_version", "holder_email", "planning_patch", "sections", "simulation",
+    "audience", "report_body", "room_scope", "room_version", "founder_data", "founder_receipt",
     "version", "approval", "open_receipt", "contact", "verify", "card", "qr", "empty_patch",
     "project", "campaign", "destination", "draft", "role", "publish", "unsaved",
 ])
@@ -92,7 +234,7 @@ def test_reject_contract_changes(inputs, change):
     elif change == "append":
         schema["properties"]["append"] = {"type": "boolean"}
     elif change == "extra":
-        profile["tools"]["crm.get_business_card_import"] = chatgpt["tools"]["crm.get_business_card_import"]
+        profile["tools"]["unreviewed"] = chatgpt["tools"]["crm.get_business_card_import"]
     elif change == "verify":
         capture = profile["tools"]["lead_capture_ingest"]["descriptor"]["inputSchema"]["properties"]
         capture["lead_payload"]["properties"]["verified"] = {"type": "boolean"}
@@ -110,7 +252,35 @@ def test_reject_contract_changes(inputs, change):
     elif change == "upstream":
         chatgpt["tools"][name]["contract"]["open_world"] = True
     elif change == "permission":
-        profile["resource_scopes"].append("branding.write")
+        profile["resource_scopes"].append("unreviewed.write")
+    elif change in {"audience", "founder_receipt"}:
+        model = "Audience" if change == "audience" else "CloseResult"
+        output = profile["tools"]["founder_close.refresh_room"]["descriptor"]["outputSchema"]
+        output["$defs"][model]["properties"]["email"] = {"type": "string"}
+    elif change == "report_body":
+        output = profile["tools"]["founder_close.get"]["descriptor"]["outputSchema"]
+        output["$defs"]["Report"]["properties"]["markdown"] = {"type": "string"}
+    elif change == "room_scope":
+        profile["tools"]["founder_close.refresh_room"]["descriptor"]["securitySchemes"][0]["scopes"].pop()
+    elif change == "room_version":
+        output = profile["tools"]["founder_close.room_review"]["descriptor"]["outputSchema"]
+        output["$defs"]["Room"]["required"].remove("fingerprint")
+    elif change == "founder_data":
+        profile["tools"]["founder_ops.approve_action"]["descriptor"]["inputSchema"]["$defs"].clear()
+    elif change == "table_version":
+        profile["tools"]["cap_table.get"]["descriptor"]["outputSchema"]["required"].remove("version")
+    elif change == "holder_email":
+        props = profile["tools"]["cap_table.create_stakeholder"]["descriptor"]["inputSchema"]["properties"]
+        props["data"]["properties"]["email"] = {"type": "string"}
+    elif change == "planning_patch":
+        props = profile["tools"]["cap_table.update"]["descriptor"]["inputSchema"]["properties"]
+        del props["changes"]["minProperties"]
+    elif change == "sections":
+        props = profile["tools"]["validation.start_analysis"]["descriptor"]["inputSchema"]["properties"]
+        props["sections"]["enum"].append("unreviewed")
+    elif change == "simulation":
+        props = profile["tools"]["branding.generate_palette"]["descriptor"]["outputSchema"]["properties"]
+        props["simulated"]["const"] = False
     elif change == "version":
         tasks = profile["tools"]["tasks.list"]["descriptor"]["outputSchema"]
         tasks["$defs"]["VersionedTask"]["required"].remove("version")

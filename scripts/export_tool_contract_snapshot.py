@@ -34,6 +34,8 @@ def _isolate_import_environment(database_path: Path) -> None:
 
 
 def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") -> dict[str, object]:
+    if surface == "muse":
+        surface = "muse-public"
     backend = backend.resolve()
     if not (backend / "mcp_server.py").is_file():
         raise ValueError(f"SparkLaunch backend not found: {backend}")
@@ -49,18 +51,27 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
                 from mcp_chatgpt_surface import CHATGPT_TOOL_NAMES, create_chatgpt_mcp_server
                 server = create_chatgpt_mcp_server(streamable_http_path="/")
                 expected_names = set(CHATGPT_TOOL_NAMES)
-            elif surface in ("muse-preview", "muse-write-preview"):
-                from mcp_muse_preview import READS, create_muse_preview
+            elif surface in ("muse-preview", "muse-write-preview", "muse-public"):
+                if surface == "muse-public":
+                    from unittest.mock import patch
+                    from mcp_muse_live import READS, create_live_muse_server
+                    from mcp_muse_profile import MUSE_CONNECTOR_CALLBACKS
 
-                if surface == "muse-write-preview":
-                    from mcp_muse_write_preview import create_muse_write_preview
-                    server = create_muse_write_preview()
+                    with patch.dict(os.environ, MCP_OAUTH_ENABLED="true", ENABLE_MUSE_MCP="true",
+                                    ENABLE_MUSE_PREVIEW="false", MCP_RESOURCE_SERVER_URL="https://sparklaun.ch/api/mcp/"):
+                        server = create_live_muse_server()
                 else:
-                    server = create_muse_preview()
+                    from mcp_muse_preview import READS, create_muse_preview
+
+                    if surface == "muse-write-preview":
+                        from mcp_muse_write_preview import create_muse_write_preview
+                        server = create_muse_write_preview()
+                    else:
+                        server = create_muse_preview()
                 expected_names = set(server.tool_scopes)
                 resources = asyncio.run(server.list_resources())
                 prompts = asyncio.run(server.list_prompts())
-            elif surface == "muse":
+            elif surface == "muse-pilot":
                 from mcp_muse_profile import MUSE_MCP_TOOL_SCOPES
                 from mcp_muse_surface import create_muse_mcp_server
 
@@ -89,6 +100,12 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
     for name in sorted(expected_names):
         contract = MCP_TOOL_CONTRACTS[name]
         descriptor = descriptor_by_name[name]
+        success_required = list(contract.success_required)
+        if surface == "muse-public":
+            success = descriptor.outputSchema if contract.read_only else descriptor.outputSchema["oneOf"][0]
+            success_required = success.get("required", [])
+        elif surface in ("muse-preview", "muse-write-preview") and name in READS:
+            success_required = descriptor.outputSchema["required"]
         tools[name] = {
             "contract": {
                 "title": contract.title,
@@ -100,12 +117,7 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
                 "destructive": contract.destructive,
                 "idempotent": contract.idempotent,
                 "privacy_class": contract.privacy_class,
-                # Local projections omit upstream write-version fields.
-                "success_required": (
-                    descriptor.outputSchema["required"]
-                    if surface in ("muse-preview", "muse-write-preview") and name in READS
-                    else list(contract.success_required)
-                ),
+                "success_required": success_required,
             },
             "descriptor": descriptor.model_dump(
                 by_alias=True, exclude_none=True
@@ -120,10 +132,13 @@ def build_snapshot(backend: Path = DEFAULT_BACKEND, *, surface: str = "full") ->
     if surface == "chatgpt":
         from mcp_oauth_service import MCP_OAUTH_TOOL_SCOPES
         snapshot["resource_scopes"] = sorted(MCP_OAUTH_TOOL_SCOPES)
-    elif surface == "muse":
+    elif surface == "muse-pilot":
         from mcp_muse_profile import MUSE_MCP_SCOPES
         snapshot["resource_scopes"] = sorted(MUSE_MCP_SCOPES)
-    elif surface in ("muse-preview", "muse-write-preview"):
+    elif surface in ("muse-preview", "muse-write-preview", "muse-public"):
+        if surface == "muse-public":
+            snapshot["resource"] = str(server.settings.auth.resource_server_url)
+            snapshot["callbacks"] = sorted(MUSE_CONNECTOR_CALLBACKS)
         snapshot["resource_scopes"] = sorted(server.permission_scopes())
         for key, entries in (("resources", resources), ("prompts", prompts)):
             snapshot[key] = [
@@ -141,9 +156,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", type=Path, default=DEFAULT_BACKEND)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--surface", choices=("full", "chatgpt", "muse", "muse-preview", "muse-write-preview"), default="full")
+    parser.add_argument("--surface", choices=("full", "chatgpt", "muse", "muse-pilot", "muse-preview", "muse-write-preview", "muse-public"), default="full")
     args = parser.parse_args(argv)
-    output = OUTPUT if args.surface == "full" else ROOT / "contracts" / f"{args.surface}-tools.snapshot.json"
+    target = {"muse": "muse-public", "muse-pilot": "muse"}.get(args.surface, args.surface)
+    output = OUTPUT if target == "full" else ROOT / "contracts" / f"{target}-tools.snapshot.json"
     try:
         expected = _serialized(args.backend, args.surface)
     except (ImportError, OSError, RuntimeError, ValueError) as exc:
