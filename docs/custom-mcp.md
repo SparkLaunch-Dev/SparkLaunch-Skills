@@ -13,7 +13,8 @@ Select **Connect an AI Agent** and choose the host you use.
 | Host | Where to start | What to check |
 | --- | --- | --- |
 | ChatGPT or Codex | Select SparkLaunch in Apps or connected accounts if available. | Follow the host's sign-in prompt. |
-| Claude Code, Cursor or a supported Gemini CLI installation | Copy the MCP server URL into the remote MCP settings. | Use Streamable HTTP and start OAuth in the host. Check [adapter availability](compatibility.md#host-support). |
+| Claude chat, Desktop, Cowork or Claude Code | [Connect the plugin or add a custom connector](../adapters/claude/DISTRIBUTION.md) at `https://sparklaun.ch/api/mcp/claude/`. | Choose Claude’s OAuth client (CIMD). Existing manual connections can keep their server. |
+| Cursor or a supported Gemini CLI installation | Copy the MCP server URL into the remote MCP settings. | Use Streamable HTTP and start OAuth in the host. Check [adapter availability](compatibility.md#host-support). |
 | Meta Muse (Geas) | Choose **Meta Muse (Geas) → Get Client ID**. Add a custom connector in Meta Muse. | Match `https://agent.meta.ai/api/hatch/oauth/callback` exactly. The separate [Muse Code plugin](../adapters/muse/README.md) uses its own OAuth sign-in. |
 | Postman in a browser | Choose **Postman (browser) → Get Client ID**. Select Authorization Code with PKCE. | Match `https://oauth.pstmn.io/v1/browser-callback` exactly. |
 | Other hosted agents with a Client ID field | Enter the provider's name and exact HTTPS callback. Match any published additional callbacks, scopes and refresh setting. | Select **Get Client ID**. New hosts need an approved callback or [verified metadata](#choose-a-registration-method). |

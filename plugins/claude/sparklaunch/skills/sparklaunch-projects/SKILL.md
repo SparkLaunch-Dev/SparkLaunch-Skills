@@ -15,10 +15,10 @@ Manage the user's accessible SparkLaunch projects through the connected app.
 ## Connection And Scope
 
 <!-- sparklaunch:connection:start -->
-1. Use the SparkLaunch MCP connection supplied by Claude Code. Never ask the user for credentials, access tokens, refresh tokens, or authorization headers.
-2. If the SparkLaunch tools are absent, stop before planning or claiming execution and say: **SparkLaunch isn't available in this Claude Code session. Confirm that the SparkLaunch plugin is installed and enabled, run `/mcp`, and complete the SparkLaunch browser sign-in if prompted. Then reload plugins or start a new Claude Code session and send the request again.**
-3. If a SparkLaunch tool returns an OAuth challenge, ask the user to authenticate or re-authenticate from `/mcp`, then retry only after the connection succeeds.
-4. If authorization is expired or revoked, stop before any write and say: **Your SparkLaunch authorization is expired or revoked. Re-authenticate SparkLaunch from `/mcp`, complete the permission screen, and then retry. I will not repeat a write until the connection is restored and any uncertain prior result is checked.**
+1. Use Claude’s SparkLaunch MCP tools, including tools available through tool search. Never ask the user for credentials, codes, tokens, secrets or authorization headers.
+2. If tools are absent after discovery, stop before claiming any work. In a Claude Code session, check the enabled plugin or existing server in `/mcp` and reload plugins. In Claude chat, Desktop or Cowork, open SparkLaunch under Plugins and check Connectors, or enable the existing custom connector. Start a fresh chat or task. Give only the steps for the current host.
+3. For an OAuth challenge, use Claude’s Connect flow or `/mcp` in Claude Code. Review the SparkLaunch consent screen. For a connection check use only `projects.list` with `projects.read`, report names or an empty list and stop. Never create a project to test access.
+4. If access expires or is revoked, stop before any write and reconnect through the same host. After sign-in, read back any uncertain result before retrying with the original idempotency key. Keep other grants intact.
 <!-- sparklaunch:connection:end -->
 5. `projects.list` and `projects.create` are user-level tools and do not take `project_id`.
 6. Pass an explicit `project_id` to `projects.get`, `projects.update`, `projects.invite_collaborator`, and every `tasks.*` action. Do not ask for workspace or user IDs.

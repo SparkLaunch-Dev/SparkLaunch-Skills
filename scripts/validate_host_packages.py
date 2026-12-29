@@ -19,6 +19,7 @@ except ModuleNotFoundError:  # Direct execution from the scripts directory.
 
 
 CANONICAL_MCP_URL = "https://sparklaun.ch/api/mcp/"
+CLAUDE_MCP_URL = CANONICAL_MCP_URL + "claude/"
 PACKAGE_ROOTS = {
     "openai": ROOT / "plugins" / "sparklaunch",
     "claude": ROOT / "plugins" / "claude" / "sparklaunch",
@@ -200,7 +201,7 @@ def _validate_manifest_contracts(errors: list[str]) -> dict[str, str]:
     versions["claude"] = str(claude.get("version", ""))
     claude_mcp = _json(PACKAGE_ROOTS["claude"] / ".mcp.json", errors)
     if claude_mcp != {
-        "mcpServers": {"sparklaunch": {"type": "http", "url": CANONICAL_MCP_URL}}
+        "mcpServers": {"sparklaunch": {"type": "http", "url": CLAUDE_MCP_URL}}
     }:
         errors.append("Claude MCP config does not match the native HTTP contract")
 
