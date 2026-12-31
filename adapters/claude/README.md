@@ -33,7 +33,18 @@ request additional read permissions for these tasks.
 
 Some actions can change project data, invite collaborators or publish a page.
 Check the project name and review any proposed changes before approving them.
-Disconnect only the intended grant in SparkLaunch to withdraw its access.
+
+## Disconnect in Claude.ai
+
+For the plugin or standalone connector, ask **“Disconnect SparkLaunch”**
+while still connected. If Claude asks to use **Review SparkLaunch disconnect**,
+choose **Allow once**. Open **Review and disconnect SparkLaunch**, check the
+account and connection time, then confirm **Disconnect** in SparkLaunch.
+Choose **Cancel** to keep access. Finally, disconnect SparkLaunch in Claude.ai.
+
+The plugin and connector can share a connection. Confirming ends access for
+both if they share it. Your installed skills stay in place.
+[Already disconnected in Claude.ai or missing the link?](DISTRIBUTION.md#disconnect-in-claudeai)
 
 See [setup and troubleshooting](DISTRIBUTION.md) for installation options.
 [Privacy](https://sparklaun.ch/privacy-policy) ·

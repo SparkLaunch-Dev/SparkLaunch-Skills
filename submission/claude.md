@@ -2,8 +2,15 @@
 
 The [plugin](../plugins/claude/sparklaunch/) supplies twelve skills and one
 remote MCP connector. A direct connection uses the same server without
-installing skills. Both are local candidates. No listing, deployment or
-authenticated Claude session is implied by these checks.
+installing skills. These checks do not establish directory approval.
+
+## Claude.ai disconnect verification on December 30, 2026
+
+In separate live chats for the plugin and custom connector, “Disconnect
+SparkLaunch” selected `review_sparklaunch_disconnect`. Each link opened the
+matching SparkLaunch confirmation. Cancel preserved project reads. After
+confirmation, a fresh read required sign-in. An expired link could not select
+the new connection. See the [user steps](../adapters/claude/DISTRIBUTION.md#disconnect-in-claudeai).
 
 ## Local results on December 28, 2026
 
@@ -17,7 +24,7 @@ from the ZIP. These checks establish discovery only.
 The earlier shared endpoint returned an OAuth challenge for `projects.read`. In the
 local application tests, hosted and native Claude clients completed consent
 with synthetic users, read a test project, refreshed access and revoked it.
-Live Claude account testing, deployment and directory review remain open.
+These local checks cover a separate stage from the Claude.ai tests above.
 
 ## Install or connect
 
@@ -68,6 +75,10 @@ incorporation progress. Choose a project before making changes. Available
 actions depend on the permissions you grant, your project role and your plan.
 Review the requested action before approving a change or sharing information.
 
+To disconnect, ask Claude **“Disconnect SparkLaunch”** while connected. Follow
+the review link and confirm **Disconnect** in SparkLaunch, then disconnect
+in Claude.ai. This can affect both entries if they share a connection.
+
 ## Verification
 
 1. Run `python scripts/sync_plugin.py`, `python scripts/validate_host_packages.py`
@@ -85,6 +96,8 @@ Review the requested action before approving a change or sharing information.
 4. Confirm tool discovery with the Claude identity. The full
    [snapshot](../contracts/tools.snapshot.json) contains 138 tools. The Claude
    view must include all 138 names and flag every write with `destructiveHint`.
+   On the dedicated endpoint, Claude.ai also lists the read-only
+   `review_sparklaunch_disconnect` helper for 139 total. Claude Code keeps 138.
    For `incorporation.update_draft`, the Claude schema uses a conditional to
    require exactly one of `draft` or `draft_file`. The shared snapshot keeps
    its original annotations and schema.

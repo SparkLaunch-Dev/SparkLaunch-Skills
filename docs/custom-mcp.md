@@ -19,6 +19,11 @@ Select **Connect an AI Agent** and choose the host you use.
 | Postman in a browser | Choose **Postman (browser) → Get Client ID**. Select Authorization Code with PKCE. | Match `https://oauth.pstmn.io/v1/browser-callback` exactly. |
 | Other hosted agents with a Client ID field | Enter the provider's name and exact HTTPS callback. Match any published additional callbacks, scopes and refresh setting. | Select **Get Client ID**. New hosts need an approved callback or [verified metadata](#choose-a-registration-method). |
 
+**Claude.ai plugin or custom connector** — While connected, ask Claude to
+**“Disconnect SparkLaunch”**. Open the review link and confirm **Disconnect**
+in SparkLaunch, then disconnect in Claude.ai. If you already disconnected
+in Claude.ai, [check the matching SparkLaunch connection](../adapters/claude/DISTRIBUTION.md#disconnect-in-claudeai).
+
 For a private **Muse Agent** connection, copy the setup
 request from **Connect an AI Agent** in SparkLaunch. Use a new custom
 connector for `https://sparklaun.ch/api/mcp/muse/`. Require Muse
