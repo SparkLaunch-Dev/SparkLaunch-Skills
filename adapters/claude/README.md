@@ -34,6 +34,18 @@ request additional read permissions for these tasks.
 Some actions can change project data, invite collaborators or publish a page.
 Check the project name and review any proposed changes before approving them.
 
+## Business cards and incorporation drafts
+
+The plugin and standalone connector cannot transfer chat attachments directly.
+To import a card, ask Claude to start a business card import for your project.
+Open the private SparkLaunch link, sign in, select the image and choose
+**Upload and import**. A pending link leaves your contacts unchanged.
+Ask Claude to check the import status after you finish.
+
+For incorporation, provide the non-address draft fields as structured data.
+Review the complete replacement before approving it. Enter addresses only in
+the SparkLaunch Action Center. Do not paste file links or encoded files into chat.
+
 ## Disconnect in Claude.ai
 
 For the plugin or standalone connector, ask **“Disconnect SparkLaunch”**

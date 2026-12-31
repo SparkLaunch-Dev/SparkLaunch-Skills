@@ -98,9 +98,14 @@ in Claude.ai. This can affect both entries if they share a connection.
    view must include all 138 names and flag every write with `destructiveHint`.
    On the dedicated endpoint, Claude.ai also lists the read-only
    `review_sparklaunch_disconnect` helper for 139 total. Claude Code keeps 138.
-   For `incorporation.update_draft`, the Claude schema uses a conditional to
-   require exactly one of `draft` or `draft_file`. The shared snapshot keeps
-   its original annotations and schema.
+   On the dedicated endpoint, verify that Claude sees no OpenAI metadata,
+   ChatGPT descriptions or attachment parameters. Test `crm.ingest_business_card`
+   with a synthetic card via the private SparkLaunch upload link. Check pending
+   status before upload and read back the result after explicit import.
+   Test `incorporation.update_draft` with a structured non-address `draft` and
+   check that stale file references fail safely. The shared snapshot retains
+   its original attachment schemas. Do not claim native Claude file transfer
+   without meeting [Anthropic's file requirements](https://claude.com/docs/connectors/building/files).
    Verify the [review criteria](https://claude.com/docs/connectors/building/review-criteria)
    with a synthetic workspace. Review signing, investment and public actions
    before directory submission. Do not exercise them on customer data.
