@@ -4,8 +4,8 @@ Use the plugin for all twelve skills and a remote connection. If you already
 have the skills or only want access to SparkLaunch tools, you can connect the
 same server directly. Reuse an existing SparkLaunch connection when available.
 
-This is a local candidate. Hosted sign-in requires the SparkLaunch update for
-Claude’s OAuth client metadata. Check sign-in separately from installation.
+For either setup, [disconnect in Claude.ai](#disconnect-in-claudeai) by asking
+Claude for a review link before you remove the connection.
 
 ## Claude chat, Desktop and Cowork
 
@@ -38,6 +38,32 @@ Choose **OAuth** and **Claude’s OAuth client (CIMD)** if prompted. Leave
 manual client credentials empty. Select **Connect**, review the SparkLaunch
 consent screen and start with `projects.read`. Ask Claude to list project
 names and stop. Adding a connector alone leaves installed skills unchanged.
+
+## Disconnect in Claude.ai
+
+Use these steps for the **SparkLaunch plugin** or a **custom connector**.
+Claude.ai’s Disconnect button alone can leave access active in SparkLaunch.
+
+1. While connected, send this message in Claude.ai.
+
+   > Disconnect SparkLaunch
+
+2. If Claude asks to use **Review SparkLaunch disconnect**, choose **Allow once**.
+   This only requests a link. You can also choose **+ → Plugins → Disconnect
+   sparklaunch** and send the attached prompt.
+3. Open **Review and disconnect SparkLaunch**. Sign in to SparkLaunch if needed.
+   Check the account and the time the connection was created. If the plugin
+   and connector share this connection, both will lose access.
+4. Confirm **Disconnect** in SparkLaunch to end access immediately. Opening the
+   link or choosing **Cancel** leaves access unchanged.
+5. In [Claude.ai Plugins](https://claude.ai/plugins/yours), open SparkLaunch
+   and choose **Disconnect** from its menu to finish cleanup. You can leave
+   the plugin and any manually installed skills in place.
+
+**Already disconnected, missing the link, or seeing an expired link?** Open
+[SparkLaunch Profile → AI Agent Connections](https://sparklaun.ch/profile#ai-agent-connections).
+Find the matching **Claude.ai** entry by its connection time and confirm
+**Disconnect** there. If it is already gone, leave other connections alone.
 
 ## Claude Code
 

@@ -41,8 +41,13 @@ your role, granted permissions, and plan or purchased entitlement.
 | Muse Agent | [Connector review guide](submission/muse-public.md) | 121 tools, two resources and three prompts. Canonical endpoint pending deployment and review. |
 
 The Claude plugin and standalone connector use
-`https://sparklaun.ch/api/mcp/claude/` for the full 138-tool catalog.
+`https://sparklaun.ch/api/mcp/claude/`. Claude.ai includes the 138 standard
+tools plus a read-only disconnect helper. Claude Code keeps 138 tools.
 Existing connections on the shared server keep working.
+
+**To disconnect either option in Claude.ai**, ask **“Disconnect SparkLaunch”**
+while connected. Open the review link and confirm **Disconnect** in SparkLaunch.
+Then disconnect in Claude.ai. [Full steps and recovery options](adapters/claude/DISTRIBUTION.md#disconnect-in-claudeai).
 
 Manual connections, Cursor, Gemini CLI and the optional Muse Code configuration
 use the shared Streamable HTTP endpoint.
